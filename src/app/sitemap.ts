@@ -1,4 +1,7 @@
 import type { MetadataRoute } from 'next';
-import { siteUrl } from '@/lib/seo';
-import { isPreview } from '@/lib/data';
-export default function sitemap(): MetadataRoute.Sitemap { const url=siteUrl(); return url && !isPreview() ? [{url,changeFrequency:'weekly',priority:1}] : []; }
+import { indexableSiteUrl } from '@/lib/indexing';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const url = await indexableSiteUrl();
+  return url ? [{ url: `${url}/` }] : [];
+}

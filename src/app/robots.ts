@@ -1,4 +1,12 @@
 import type { MetadataRoute } from 'next';
-import { siteUrl } from '@/lib/seo';
-import { isPreview } from '@/lib/data';
-export default function robots(): MetadataRoute.Robots { const url=siteUrl(); return {rules:{userAgent:'*',...(url && !isPreview()?{allow:'/',disallow:'/api/'}:{disallow:'/'})},...(url&&!isPreview()?{sitemap:`${url}/sitemap.xml`}:{})}; }
+import { indexableSiteUrl } from '@/lib/indexing';
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const url = await indexableSiteUrl();
+  if (!url) return { rules: { userAgent: '*', disallow: '/' } };
+
+  return {
+    rules: { userAgent: '*', allow: '/', disallow: '/api/' },
+    sitemap: `${url}/sitemap.xml`,
+  };
+}
