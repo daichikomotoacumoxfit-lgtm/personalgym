@@ -1,9 +1,8 @@
 import 'server-only';
 import { headers } from 'next/headers';
 import { isPreview } from './data';
-import { siteUrl } from './seo';
+import { publicLandingPage, siteUrl } from './seo';
 
-const publicLandingPage = 'https://personalgym-silk.vercel.app';
 
 export async function indexableSiteUrl() {
   if (process.env.NODE_ENV !== 'production' || process.env.VERCEL_ENV === 'preview') return;

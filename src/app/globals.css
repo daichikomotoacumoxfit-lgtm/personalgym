@@ -115,3 +115,6 @@
  .pain-content li:has(.pain-photo) h3 {font-size:15px}
  .pain-content li:has(.pain-photo) .body-copy {font-size:13px;line-height:1.7}
 }
+
+.trial-steps h3 {font:inherit}
+.pain-content ul + .body-copy:not(.pain-closing) {margin-top:18px}

@@ -37,7 +37,7 @@ export function Analytics() {
         (window.clarity.q = window.clarity.q || []).push(arguments);
       };
     `}</Script>
-    <Script src={`https://www.clarity.ms/tag/${clarityProjectId}`} strategy="afterInteractive"/>
+    <Script src={`https://www.clarity.ms/tag/${clarityProjectId}`} strategy="lazyOnload"/>
   </>;
 }
 export function Header({settings,visible}:{settings:SiteSettings;visible:string[]}) {

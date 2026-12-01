@@ -9,7 +9,7 @@ const strengths = [
 ] as const;
 
 const scenes = [
-  { key: 'training', label: 'トレーニング指導', alt: '河本大地がお客様の姿勢と動きを確認しながら指導する様子' },
+  { key: 'training', label: 'トレーニング指導', alt: '河本大地がお客様のスクワットの姿勢を確認しながら指導する様子' },
   { key: 'consultation', label: 'カウンセリング', alt: '河本大地がお客様の身体の悩みを聞き取る様子' },
   { key: 'body-care', label: '整体・担当 河本大地', alt: 'トレーナーの河本大地がお客様の脚の動きを確認する整体の様子' },
 ] as const;
