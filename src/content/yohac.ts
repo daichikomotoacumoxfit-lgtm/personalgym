@@ -12,15 +12,16 @@ type CaseStudy = {
 };
 
 export const photos = {
+  guidance: { file: 'guidance', alt: '河本大地が座ったお客様にトレーニングの動きを説明している様子', position: 'center 56%' },
   training: { file: 'training', alt: '河本大地がスクワットの姿勢を横から確認している様子', position: 'center 39%' },
-  consultation: { file: 'consultation', alt: 'トレーナーがお客様と対面でお話を伺う様子', position: 'center 37%' },
-  care: { file: 'care', alt: 'お客様の脚の動きを確認する整体の様子', position: 'center 45%' },
-  check: { file: 'check', alt: 'お客様の立ち姿勢を確認する様子', position: 'center 34%' },
-  portrait: { file: 'portrait', alt: '担当トレーナーの河本大地', position: 'center 35%' },
-  oneToOne: { file: 'one-to-one', alt: 'トレーナーがお客様と動作を確認するマンツーマン指導', position: 'center 35%' },
+  consultation: { file: 'consultation', alt: 'トレーナーがお客様と対面でお話を伺う様子', position: 'center 25%' },
+  care: { file: 'care', alt: 'お客様の脚の動きを確認する整体の様子', position: 'center 49%' },
+  check: { file: 'check', alt: 'お客様の立ち姿勢を確認する様子', position: 'center 9%' },
+  portrait: { file: 'portrait', alt: '担当トレーナーの河本大地', position: 'right 27%' },
+  oneToOne: { file: 'one-to-one', alt: 'トレーナーがお客様と動作を確認するマンツーマン指導', position: 'center 26%' },
   coach: { file: 'coach', alt: '河本大地がお客様に身体の使い方を説明する様子' },
-  movement: { file: 'movement', alt: 'お客様がトレーナーの指導を受けて身体を動かしている様子', position: 'center 58%' },
-  recovery: { file: 'recovery', alt: 'ベッドでお客様の身体の状態を確認する様子', position: 'center 38%' },
+  movement: { file: 'movement', alt: 'お客様がトレーナーの指導を受けて身体を動かしている様子', position: 'center 44%' },
+  recovery: { file: 'recovery', alt: 'ベッドでお客様の身体の状態を確認する様子', position: 'center 36%' },
 } satisfies Record<string, Photo>;
 
 export const yohac = {

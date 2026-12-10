@@ -52,11 +52,11 @@ function Hero({url}: {url: string}) {
       <div><p>デスクワーカーのための<br/>整体×パーソナルトレーニング</p><strong>{yohac.name}</strong></div>
       <p className={s.area}>{areaLabel}</p>
     </header>
-    <Photo photo={photos.training} priority className={s.heroPhoto} sizes="(max-width: 560px) 100vw, 560px"/>
+    <Photo photo={photos.guidance} priority className={s.heroPhoto} sizes="(max-width: 560px) 100vw, 560px"/>
     <div className={s.heroBody}>
       <div className={s.heroIntro}>
         <h1 id="yohac-title">デスクワークによる<br/>肩こり・腰痛を楽にする。</h1>
-        <p>仕事終わりに、好きなことを楽しめる身体へ。</p>
+        <p><span className={s.phrase}>仕事終わりに、</span><span className={s.phrase}>好きなことを楽しめる身体へ。</span></p>
       </div>
       <div className={s.heroOffer}>
         <ul className={s.chips}>{['肩こり・腰痛','姿勢改善','運動習慣'].map(tag=><li key={tag}>{tag}</li>)}</ul>
@@ -223,7 +223,7 @@ function FAQ() {
   return <section className={s.section} id="faq">
     <h2 className={s.sectionTitle}>よくある質問</h2>
     <div className={s.faq}>{yohac.faq.map(({question,answer},i)=><article key={question}>
-      <h3><span aria-hidden="true">?</span>{question}</h3>
+      <h3><span className={s.questionMark} aria-hidden="true">?</span><span>{question}</span></h3>
       <p>{i===7
         ? `初回体験は${yohac.trial.duration}分${yen(yohac.trial.price)}です。${yohac.monitor.active ? '姿勢・動作の撮影やアンケート、SNS・LPへの掲載などにご協力いただけるモニターの方は、無料でご体験いただけます。' : ''}`
         : answer}</p>
@@ -238,7 +238,7 @@ function Final({url}: {url: string}) {
       <p>運動した方がいいのは分かっている。<br/>でも、何をすればいいか分からない。<br/>自分一人では続かない。</p>
       <p>そんな毎日を変えるために<br/>まずは一歩を踏み出してみませんか？</p>
       <h2>その場しのぎのケアから<br/>卒業する身体づくり。</h2>
-      <p>仕事終わりに、好きなことを楽しめる身体へ。</p>
+      <p><span className={s.phrase}>仕事終わりに、</span><span className={s.phrase}>好きなことを楽しめる身体へ。</span></p>
     </div>
     <div className={s.finalOffer}>
       <p>初回{trial.duration}分体験 <span>{monitor.active && '通常'}{yen(trial.price)}</span></p>
@@ -264,7 +264,7 @@ export function YohacLanding({settings}: {settings: SiteSettings}) {
     <a href="#yohac-main" className={s.skip}>本文へスキップ</a>
     <main id="yohac-main" className={s.main}>
       <Hero url={url}/>
-      <div className={s.section}><TrialBanner url={url} location="concerns">カウンセリング・身体のチェックから<br/>整体・トレーニングまで体験できます！</TrialBanner></div>
+      <div className={s.section}><TrialBanner url={url} location="concerns"><span className={s.phrase}>カウンセリング・身体のチェックから</span><br/><span className={s.phrase}>整体・トレーニングまで体験できます！</span></TrialBanner></div>
       {sections.concerns && <Concerns/>}
       {sections.features && <div className={s.section}><Stories/></div>}
       {sections.recommendations && <Recommendations/>}
