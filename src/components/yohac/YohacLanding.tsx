@@ -52,7 +52,7 @@ function Hero({url}: {url: string}) {
       <div><p>デスクワーカーのための<br/>整体×パーソナルトレーニング</p><strong>{yohac.name}</strong></div>
       <p className={s.area}>{areaLabel}</p>
     </header>
-    <Photo photo={photos.guidance} priority className={s.heroPhoto} sizes="(max-width: 560px) 100vw, 560px"/>
+    <Photo photo={photos.guidance} priority className={s.heroPhoto} sizes="(min-width: 900px) 51vw, (max-width: 560px) 100vw, 560px"/>
     <div className={s.heroBody}>
       <div className={s.heroIntro}>
         <h1 id="yohac-title">デスクワークによる<br/>肩こり・腰痛を楽にする。</h1>
@@ -152,7 +152,7 @@ function TrialDetails({url}: {url: string}) {
 }
 
 function Pricing() {
-  return <section className={s.section} id="price">
+  return <section className={`${s.section} ${s.pricing}`} id="price">
     <h2 className={s.sectionTitle}>コース・料金</h2>
     {yohac.courses.map(course=><article className={s.card} key={course.minutes}>
       <h3 className={s.cardHeading}><small>{course.lead}</small>{course.minutes}分コース</h3>

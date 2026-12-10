@@ -172,3 +172,75 @@
   .bannerMessage .phrase { display: inline; }
   .heroIntro p .phrase { display: block; }
 }
+
+@media (min-width: 900px) {
+  .shell { --inset: clamp(28px, 5vw, 80px); }
+  .main { max-width: none; box-shadow: none; }
+  .section { max-width: 1320px; margin: clamp(52px, 6vw, 88px) auto 0; }
+  .sectionTitle { margin-bottom: 25px; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .brand {
+    grid-column: 1 / -1;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    gap: 14px;
+    padding-block: 17px;
+    border-bottom: 1px solid #ffe1aa45;
+  }
+  .brandMark { width: 42px; height: 42px; }
+  .heroPhoto { aspect-ratio: auto; min-height: 520px; }
+  .heroBody {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(26px, 4vw, 64px) clamp(24px, 4vw, 72px);
+  }
+  .heroIntro {
+    margin-inline: 0;
+    padding: clamp(14px, 1.7vw, 30px);
+    text-align: left;
+  }
+  .heroIntro h1 { font-size: clamp(30px, 2.85vw, 56px); }
+  .heroIntro p { margin-top: 10px; }
+  .heroOffer { padding-block: 18px; }
+  .strengths { margin-bottom: 20px; }
+  .heroBody .banner { width: 100%; }
+
+  .banner { max-width: 760px; margin-inline: auto; }
+  .bannerTop { grid-template-columns: minmax(0, 1fr) 115px; gap: 18px; }
+  .concerns { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 1080px; gap: 18px; }
+  .concerns li:last-child { grid-column: auto; width: 100%; }
+  .transition .band { max-width: 800px; margin-inline: auto; }
+
+  .stories { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .feature h2 { font-size: clamp(19px, 1.7vw, 25px); }
+  .reasonTitle { min-height: 72px; }
+  .recommendations { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .caseStudy { max-width: 760px; margin-inline: auto; }
+
+  .section > .card:only-child, .access { max-width: 760px; margin-inline: auto; }
+  .pricing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .pricing > h2, .priceNote { grid-column: 1 / -1; margin: 0; }
+  .pricing > .card { margin-top: 0; }
+  .cardBody { padding: 22px; }
+
+  .trainer { margin-top: clamp(52px, 6vw, 88px); padding-block: 28px; }
+  .trainerCard { max-width: 950px; margin-inline: auto; padding: 24px 35px; }
+  .flow, .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+  .faq article { display: flex; flex-direction: column; }
+  .faq article p { flex: 1; }
+  .final { margin-top: clamp(52px, 6vw, 88px); padding-block: 24px 40px; }
+  .finalOffer { max-width: 660px; margin-inline: auto; padding: 22px; }
+}
+
+@media (min-width: 900px) and (max-width: 1100px) {
+  .brand { padding-inline: 28px; }
+  .heroBody { padding-inline: 19px; }
+  .heroIntro { padding-inline: 12px; }
+  .heroIntro h1 { font-size: clamp(27px, 3.1vw, 34px); }
+}
