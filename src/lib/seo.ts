@@ -1,11 +1,14 @@
 export const publicLandingPage = 'https://personalgym-silk.vercel.app';
-export const title = '雪が谷大塚・中延・五反田の整体×パーソナルトレーニング｜河本大地';
-export const description = '雪が谷大塚・中延・五反田で、デスクワークによる肩こり・腰痛、猫背や巻き肩が気になる方へ。鍼灸師・あん摩マッサージ指圧師の河本大地が、身体の状態に合わせた整体とパーソナルトレーニングを行います。運動初心者も体験トレーニングからご予約いただけます。';
+import { areaLabel, yen, yohac } from '@/content/yohac';
+
+export const title = `${areaLabel}の整体×パーソナルトレーニング｜${yohac.name}`;
+const offer = yohac.monitor.active ? '、モニター協力者限定無料' : '';
+export const description = `${yohac.areas[0]}を中心に${yohac.areas[1]}でも対応する、デスクワーカーのための整体×パーソナルトレーニング。肩こり・腰痛・運動不足に悩む方を国家資格者がマンツーマンでサポート。運動初心者歓迎。初回${yohac.trial.duration}分体験${yen(yohac.trial.price)}${offer}。`;
 export const socialImage = {
-  url: '/opengraph-image',
+  url: '/opengraph-image.png',
   width: 1200,
   height: 630,
-  alt: '河本大地の整体×パーソナルトレーニング「AFTER WORK. YOUR LIFE.」',
+  alt: 'Conditioning Lab YOHACの整体×パーソナルトレーニング',
 };
 
 export function siteUrl() {

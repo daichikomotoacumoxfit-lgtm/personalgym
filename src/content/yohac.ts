@@ -1,0 +1,66 @@
+import copy from './yohac-copy.json';
+
+type Photo = { file: string; alt: string; position?: string };
+type CaseStudy = {
+  before: Photo;
+  after: Photo;
+  initials: string;
+  ageGroup: string;
+  concern: string;
+  quote: string;
+  change: string;
+};
+
+export const photos = {
+  training: { file: 'training', alt: '河本大地がスクワットの姿勢を横から確認している様子', position: 'center 39%' },
+  consultation: { file: 'consultation', alt: 'トレーナーがお客様と対面でお話を伺う様子', position: 'center 37%' },
+  care: { file: 'care', alt: 'お客様の脚の動きを確認する整体の様子', position: 'center 45%' },
+  check: { file: 'check', alt: 'お客様の立ち姿勢を確認する様子', position: 'center 34%' },
+  portrait: { file: 'portrait', alt: '担当トレーナーの河本大地', position: 'center 35%' },
+  oneToOne: { file: 'one-to-one', alt: 'トレーナーがお客様と動作を確認するマンツーマン指導', position: 'center 35%' },
+  coach: { file: 'coach', alt: '河本大地がお客様に身体の使い方を説明する様子' },
+  movement: { file: 'movement', alt: 'お客様がトレーナーの指導を受けて身体を動かしている様子', position: 'center 58%' },
+  recovery: { file: 'recovery', alt: 'ベッドでお客様の身体の状態を確認する様子', position: 'center 38%' },
+} satisfies Record<string, Photo>;
+
+export const yohac = {
+  ...copy,
+  name: 'Conditioning Lab YOHAC',
+  trainer: '河本 大地',
+  areas: ['大井町', '五反田'],
+  qualifications: ['はり師', 'きゅう師', 'あん摩マッサージ指圧師'],
+  otherQualifications: ['臨床栄養医学指導士'],
+  trial: { duration: 90, price: 5000 },
+  monitor: {
+    active: true,
+    requirements: ['姿勢・動作のBefore/After撮影', '体験後のアンケート', 'お客様の声の掲載', 'SNS・LPへの写真や動画の掲載'],
+  },
+  ticketValidityMonths: 6,
+  courses: [
+    { minutes: 60, prices: [7000, 27000, 52000], lead: '無理なく身体づくりを続けたい方へ', description: '身体の状態に合わせた整体とトレーニングで、日常生活を快適に過ごすための身体づくりをサポートします。' },
+    { minutes: 90, prices: [10000, 38000, 74000], lead: '身体のケアも運動もじっくり行いたい方へ', description: '整体による身体のケアからトレーニングまで、時間をかけてじっくり取り組みたい方におすすめです。' },
+  ],
+  concerns: [
+    '肩こりがひどく\n頭痛まで出る',
+    '長時間座っていると\n腰がつらい',
+    '猫背や巻き肩\n体型の変化が気になる',
+    '仕事終わりはヘトヘト\n休日は寝てばかり',
+    '何をすればいいか分からず\n一人では運動が続かない',
+  ],
+  recommendations: [
+    { photo: photos.check, text: 'デスクワークによる\n肩こり・腰痛にお悩みの方' },
+    { photo: photos.oneToOne, text: '運動の必要性を感じているけど\n一人では始められない方' },
+    { photo: photos.movement, text: '仕事終わりや休日に\nもっと好きなことを楽しみたい方' },
+  ],
+  // Add only photographs and testimonials with publication approval.
+  caseStudies: [] as CaseStudy[],
+  facility: null as Photo | null,
+  sections: {
+    concerns: true, features: true, recommendations: true, reasons: true, reviews: true,
+    comparison: true, pricing: true, trainer: true, access: true, flow: true, faq: true, final: true,
+  },
+};
+
+export type YohacPhoto = Photo;
+export const yen = (amount: number) => `${amount.toLocaleString('ja-JP')}円`;
+export const areaLabel = yohac.areas.join('・');

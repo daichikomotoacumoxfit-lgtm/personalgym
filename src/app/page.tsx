@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { LandingPage } from '@/components/LP';
+import { YohacLanding } from '@/components/yohac/YohacLanding';
+import { yohac } from '@/content/yohac';
 import { indexableSiteUrl } from '@/lib/indexing';
 import { getSiteData } from '@/lib/data';
 import { description, socialImage, title } from '@/lib/seo';
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: { index: true, follow: true },
     openGraph: {
       type: 'website', locale: 'ja_JP', url, title, description,
-      siteName: data.settings.storeName || data.settings.trainerName,
+      siteName: yohac.name,
       images: [image],
     },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
@@ -33,26 +34,24 @@ export default async function Page() {
 
   const origin = await indexableSiteUrl();
   const url = origin && `${origin}/`;
-  const { settings, lp } = data;
-  const trainer = settings.trainerName && (lp.hero.visible || lp.trainerProfile.visible)
-    ? { '@type': 'Person', name: settings.trainerName, ...(lp.trainerProfile.visible ? { url: `${url}#trainer` } : {}) }
-    : undefined;
-  const areas = lp.accessAndFAQ.visible ? settings.areas.split('\n').map(area => area.trim()).filter(Boolean) : [];
+  const { settings } = data;
+  const trainer = { '@type': 'Person', name: yohac.trainer, ...(yohac.sections.trainer ? { url: `${url}#trainer` } : {}) };
+  const areas = yohac.sections.access ? yohac.areas : [];
   const structured = url ? {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': `${url}#website`, url, name: settings.storeName || title, inLanguage: 'ja' },
-      ...(lp.hero.visible ? [{
+      { '@type': 'WebSite', '@id': `${url}#website`, url, name: yohac.name, inLanguage: 'ja' },
+      {
         '@type': 'Service',
         '@id': `${url}#personal-training`,
         url,
         name: '整体×パーソナルトレーニング',
         description,
-        ...(trainer ? { provider: trainer } : {}),
+        provider: trainer,
         ...(areas.length > 0 ? { areaServed: areas.map(name => ({ '@type': 'Place', name })) } : {}),
-      }] : []),
+      },
     ],
   } : null;
 
-  return <>{structured && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />}<LandingPage data={data}/></>;
+  return <>{structured && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />}<YohacLanding settings={settings}/></>;
 }
