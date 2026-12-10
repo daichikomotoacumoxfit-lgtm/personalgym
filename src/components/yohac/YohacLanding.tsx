@@ -44,15 +44,21 @@ function TrialBanner({ url, location, children }: { url: string; location: strin
   </aside>;
 }
 
+function BrandLogo() {
+  return (
+    <div className={s.brandLogo} role="img" aria-label={yohac.name}>
+      <Image src="/icon.svg" className={s.brandMark} alt="" width={34} height={34} unoptimized/>
+      <span className={s.logoName}>YOHAC</span>
+      <span className={s.logoDescriptor}>Conditioning Lab</span>
+    </div>
+  );
+}
+
 function Hero({url}: {url: string}) {
   const cost = yohac.courses[0];
   return <section className={s.hero} aria-labelledby="yohac-title">
     <header className={s.brand}>
-      <div className={s.brandLogo} role="img" aria-label={yohac.name}>
-        <Image src="/icon.svg" className={s.brandMark} alt="" width={34} height={34} unoptimized/>
-        <span className={s.logoName}>YOHAC</span>
-        <span className={s.logoDescriptor}>Conditioning Lab</span>
-      </div>
+      <BrandLogo/>
       <p className={s.brandService}>デスクワーカーのための<br/>整体×パーソナルトレーニング</p>
       <p className={s.area}>{areaLabel}</p>
     </header>
@@ -292,7 +298,8 @@ export function YohacLanding({settings}: {settings: SiteSettings}) {
       {sections.faq && <FAQ/>}
       {sections.final && <Final url={url}/>}
       <footer className={s.footer}>
-        <strong>{yohac.name}</strong><p>{areaLabel}エリア</p>
+        <BrandLogo/>
+        <p>{areaLabel}エリア</p>
         {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={14}/></a>}
         {settings.threadsUrl && <a href={settings.threadsUrl} target="_blank" rel="noopener noreferrer">Threads <ArrowUpRight size={14}/></a>}
         {settings.lineUrl && <a href={settings.lineUrl} target="_blank" rel="noopener noreferrer">LINE <ArrowUpRight size={14}/></a>}
