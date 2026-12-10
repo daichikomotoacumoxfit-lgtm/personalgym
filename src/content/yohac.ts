@@ -57,7 +57,7 @@ export const yohac = {
   facility: null as Photo | null,
   sections: {
     concerns: true, features: true, recommendations: true, reasons: true, reviews: true,
-    comparison: true, pricing: true, trainer: true, access: true, flow: true, faq: true, final: true,
+    trial: true, pricing: true, trainer: true, access: true, flow: true, faq: true, final: true,
   },
 };
 

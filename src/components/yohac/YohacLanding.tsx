@@ -135,25 +135,11 @@ function Reviews() {
   </section>;
 }
 
-function Comparison({url}: {url: string}) {
-  const { trial, monitor, courses } = yohac;
-  const rows = [
-    ['主な目的','身体のケアと運動','筋力向上・ダイエット','身体のケア'],
-    ['整体','対応','施設による','対応'],
-    ['運動指導','対応','対応','施設による'],
-    ['国家資格者','担当','施設による','施設による'],
-    ['利用料金',`${courses[0].minutes}分${yen(courses[0].prices[0])}`,'施設による','施設による'],
-    ['入会金・月会費','なし','施設による','施設による'],
-  ];
+function TrialDetails({url}: {url: string}) {
+  const { trial, monitor } = yohac;
   return <section className={s.section}>
-    <h2 className={s.sectionTitle}>YOHACと一般的なサービスの違い</h2>
-    <table className={s.comparison} aria-label="YOHAC・一般的なパーソナルジム・整体の比較">
-      <thead><tr><th scope="col">比較項目</th><th scope="col">YOHAC</th><th scope="col">一般的な<br/>パーソナルジム</th><th scope="col">一般的な整体</th></tr></thead>
-      <tbody>{rows.map(([label,...values])=><tr key={label}><th scope="row">{label}</th>{values.map((value,i)=><td key={i}>{value}</td>)}</tr>)}</tbody>
-    </table>
-    <p className={s.fine}>※一般的なサービス内容との比較です。施設によって提供内容は異なります。</p>
     <article className={s.card}>
-      <h3 className={s.cardHeading}>初回体験トレーニング</h3>
+      <h2 className={s.cardHeading}>初回体験トレーニング</h2>
       <div className={s.cardBody}>
         <p className={s.trialRate}>{trial.duration}分 {monitor.active && '通常'}{yen(trial.price)}</p>
         {monitor.active && <p className={s.trialFree}><span>モニター協力者限定</span>初回体験0円</p>}
@@ -294,7 +280,7 @@ export function YohacLanding({settings}: {settings: SiteSettings}) {
       </section>
       <div className={s.section}><TrialBanner url={url} location="before-pricing">運動を始めたいけど、なかなか一歩を踏み出せない方へ。まずは{yohac.trial.duration}分の体験から始めてみませんか？</TrialBanner></div>
       {sections.reviews && <Reviews/>}
-      {sections.comparison && <Comparison url={url}/>}
+      {sections.trial && <TrialDetails url={url}/>}
       {sections.pricing && <Pricing/>}
       {sections.trainer && <Trainer/>}
       {sections.access && <Access url={url}/>}

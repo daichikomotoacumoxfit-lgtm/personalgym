@@ -91,14 +91,6 @@
 .caseStudy { background: var(--paper); border: 1px solid var(--line); padding: 15px; margin-top: 15px; }
 .casePhotos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; }
 
-.comparison { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: clamp(10px, 2.65vw, 14px); line-height: 1.35; }
-.comparison th,.comparison td { border: 1px solid #b69371; padding: 8px 3px; word-break: normal; }
-.comparison thead { color: #fff; background: #58382a; }
-.comparison thead th:nth-child(2) { background: var(--rust); }
-.comparison tbody th { background: #ffe9c3; }
-.comparison td { background: var(--paper); }
-.comparison td:nth-child(2) { background: #ffedc9; color: #7e2e12; font-weight: 800; }
-.comparison + .fine { margin-top: 6px; }
 .card { margin-top: 16px; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--paper); }
 .cardHeading { background: var(--gradient); text-align: center; padding: 9px 7px; }
 .cardHeading small { display: block; font-size: 12px; }
