@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight, BadgeCheck, BicepsFlexed, ChevronDown, HeartHandshake, MapPin } from 'lucide-react';
 import { Analytics } from '../Interactions';
+import { customerReviews } from '@/content/customer-reviews';
 import { areaLabel, photos, yen, yohac, type YohacPhoto } from '@/content/yohac';
 import type { SiteSettings } from '@/types/cms';
 import s from './YohacLanding.module.css';
@@ -128,12 +129,16 @@ function Recommendations() {
 }
 
 function Reviews() {
-  if (!yohac.caseStudies.length) return null;
-  return <section className={s.section}>
+  if (!customerReviews.length && !yohac.caseStudies.length) return null;
+  return <section id="reviews" className={`${s.section} ${s.reviews}`} aria-labelledby="yohac-reviews-title">
     <header className={s.intro}>
-      <h2>お客様の身体と生活の変化</h2>
+      <h2 id="yohac-reviews-title">お客様の声</h2>
       <p>身体が変わることで、毎日がどう変わるのか。実際にサービスを受けたお客様の声をご紹介します。</p>
     </header>
+    {customerReviews.map(review => <article key={review.title} className={s.caseStudy}>
+      <h3>{review.title}</h3>
+      <blockquote>「{review.quote}」</blockquote>
+    </article>)}
     {yohac.caseStudies.map(item=><article key={item.initials + item.quote} className={s.caseStudy}>
       <div className={s.casePhotos}>
         <figure><Photo photo={item.before} sizes="240px"/><figcaption>Before</figcaption></figure>
@@ -142,6 +147,7 @@ function Reviews() {
       <h3>{item.initials}様（{item.ageGroup}）</h3>
       <p>{item.concern}</p><blockquote>{item.quote}</blockquote><p>{item.change}</p>
     </article>)}
+    {customerReviews.length > 0 && <p className={`${s.fine} ${s.reviewNote}`}>お客様ご本人の感想です。感じ方には個人差があります。</p>}
   </section>;
 }
 
