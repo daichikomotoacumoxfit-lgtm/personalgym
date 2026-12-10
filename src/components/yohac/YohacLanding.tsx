@@ -48,7 +48,7 @@ function Hero({url}: {url: string}) {
   const cost = yohac.courses[0];
   return <section className={s.hero} aria-labelledby="yohac-title">
     <header className={s.brand}>
-      <span className={s.brandMark} aria-hidden="true">Y</span>
+      <Image src="/icon.svg" className={s.brandMark} alt="" width={34} height={34} unoptimized/>
       <div><p>デスクワーカーのための<br/>整体×パーソナルトレーニング</p><strong>{yohac.name}</strong></div>
       <p className={s.area}>{areaLabel}</p>
     </header>

@@ -33,7 +33,7 @@
 
 .hero { background: var(--deep); color: #fffaf1; }
 .brand { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 13px var(--inset); }
-.brandMark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #ffe3ac; border-radius: 50%; font-family: Georgia, serif; font-size: 23px; }
+.brandMark { display: block; width: 34px; height: 34px; }
 .brand div p { font-size: clamp(10px, 2.6vw, 13px); line-height: 1.25; }
 .brand strong { display: block; font-size: clamp(13px, 3.4vw, 21px); margin-top: 4px; }
 .brand .area { border: 1px solid #ffdca3; padding: 4px 6px; font-size: clamp(10px, 2.7vw, 13px); font-weight: 750; white-space: nowrap; }
