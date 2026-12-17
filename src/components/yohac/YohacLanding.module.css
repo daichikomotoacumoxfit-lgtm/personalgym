@@ -261,3 +261,57 @@
   .heroIntro { padding-inline: 12px; }
   .heroIntro h1 { font-size: clamp(27px, 3.1vw, 34px); }
 }
+
+.sessionReels {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 360px);
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 3px 3px 10px;
+  scrollbar-color: var(--line) var(--cream);
+}
+
+.sessionReel {
+  min-width: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.sessionReel iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 0;
+}
+
+.sessionLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--rust);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.sessionLink svg { flex: none; }
+.sessionReel .sessionLink { display: flex; font-size: 12px; }
+.sessionsProfile { margin-top: 14px; text-align: center; }
+
+@media (min-width: 900px) {
+  .sessionReels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: 20px;
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+}

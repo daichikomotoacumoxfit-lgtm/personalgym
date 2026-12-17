@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight, BadgeCheck, BicepsFlexed, ChevronDown, HeartHandshake, MapPin } from 'lucide-react';
 import { Analytics } from '../Interactions';
+import { SessionReels } from './SessionReels';
 import { customerReviews } from '@/content/customer-reviews';
 import { areaLabel, photos, yen, yohac, type YohacPhoto } from '@/content/yohac';
 import type { SiteSettings } from '@/types/cms';
@@ -294,6 +295,7 @@ export function YohacLanding({settings}: {settings: SiteSettings}) {
           <Stories numbered/>
         </>}
       </section>
+      <SessionReels/>
       <div className={s.section}><TrialBanner url={url} location="before-pricing">運動を始めたいけど、なかなか一歩を踏み出せない方へ。まずは{yohac.trial.duration}分の体験から始めてみませんか？</TrialBanner></div>
       {sections.reviews && <Reviews/>}
       {sections.trial && <TrialDetails url={url}/>}
