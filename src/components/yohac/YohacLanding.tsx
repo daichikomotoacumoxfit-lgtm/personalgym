@@ -1,32 +1,34 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ArrowUpRight, BadgeCheck, BicepsFlexed, ChevronDown, HeartHandshake, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, MapPin } from 'lucide-react';
 import { Analytics } from '../Interactions';
+import { MobileBookingVisibility } from './MobileBookingVisibility';
 import { SessionReels } from './SessionReels';
 import { customerReviews } from '@/content/customer-reviews';
 import { areaLabel, photos, yen, yohac, type YohacPhoto } from '@/content/yohac';
 import type { SiteSettings } from '@/types/cms';
 import s from './YohacLanding.module.css';
+import h from './YohacHero.module.css';
 
 const featurePhotos = [photos.consultation, photos.training, photos.care];
 const reasonPhotos = [photos.coach, photos.recovery, photos.oneToOne];
-const strengthIcons = [BadgeCheck, BicepsFlexed, HeartHandshake];
 const number = (index: number) => String(index + 1).padStart(2, '0');
 
-function Photo({ photo, priority = false, className = '', sizes = '(max-width: 560px) 91vw, 510px' }: {
-  photo: YohacPhoto; priority?: boolean; className?: string; sizes?: string;
+function Photo({ photo, priority = false, className = '', sizes = '(max-width: 560px) 91vw, 510px', position = photo.position }: {
+  photo: YohacPhoto; priority?: boolean; className?: string; sizes?: string; position?: string;
 }) {
   return <div className={`${s.photo} ${className}`}>
     <Image src={`/images/yohac/${photo.file}.webp`} alt={photo.alt} fill preload={priority}
-      sizes={sizes} style={{ objectPosition: photo.position }} />
+      sizes={sizes} style={{ objectPosition: position }} />
   </div>;
 }
 
-function Booking({ url, location }: { url: string; location: string }) {
-  return <a className={s.booking} href={url} target="_blank" rel="noopener noreferrer"
+function Booking({ url, location, className = '' }: { url: string; location: string; className?: string }) {
+  const Arrow = location === 'hero' ? ArrowRight : ArrowUpRight;
+  return <a className={`${s.booking} ${className}`} href={url} target="_blank" rel="noopener noreferrer"
     data-booking data-location={location}>
-    初回体験を予約する <ArrowUpRight size={18} aria-hidden="true"/>
+    初回体験を予約する <Arrow size={18} aria-hidden="true"/>
   </a>;
 }
 
@@ -46,9 +48,9 @@ function TrialBanner({ url, location, children }: { url: string; location: strin
   </aside>;
 }
 
-function BrandLogo() {
+function BrandLogo({ className = '' }: { className?: string }) {
   return (
-    <div className={s.brandLogo} role="img" aria-label={yohac.name}>
+    <div className={`${s.brandLogo} ${className}`} role="img" aria-label={yohac.name}>
       <Image src="/icon.svg" className={s.brandMark} alt="" width={34} height={34} unoptimized/>
       <span className={s.logoName}>YOHAC</span>
       <span className={s.logoDescriptor}>Conditioning Lab</span>
@@ -57,30 +59,55 @@ function BrandLogo() {
 }
 
 function Hero({url}: {url: string}) {
-  const cost = yohac.courses[0];
-  return <section className={s.hero} aria-labelledby="yohac-title">
-    <header className={s.brand}>
-      <BrandLogo/>
-      <p className={s.brandService}>デスクワーカーのための<br/>整体×パーソナルトレーニング</p>
-      <p className={s.area}>{areaLabel}</p>
+  const { courses: [cost], qualifications, trial, monitor, sections } = yohac;
+  return <section id="yohac-hero" className={h.hero} aria-labelledby="yohac-title">
+    <header className={h.header}>
+      <BrandLogo className={h.logo}/>
+      <p className={h.category}>デスクワーカーのための<br/>身体のケア×パーソナルトレーニング</p>
+      <p className={h.area}>{areaLabel}</p>
     </header>
-    <Photo photo={photos.guidance} priority className={s.heroPhoto} sizes="(min-width: 900px) 51vw, (max-width: 560px) 100vw, 560px"/>
-    <div className={s.heroBody}>
-      <div className={s.heroIntro}>
-        <h1 id="yohac-title">デスクワークによる<br/>肩こり・腰痛を楽にする。</h1>
-        <p><span className={s.phrase}>仕事終わりに、</span><span className={s.phrase}>好きなことを楽しめる身体へ。</span></p>
+    <div className={h.visual}>
+      <div className={h.stage}>
+        <Photo photo={photos.guidance} priority className={h.heroPhoto} position="center 60%"
+          sizes="(min-width: 1440px) 810px, (min-width: 900px) 56vw, (max-width: 560px) 100vw, 560px"/>
+        <div className={h.copy}>
+          <h1 id="yohac-title">
+            <span>デスクワークによる</span>
+            <strong>肩こり・腰痛が</strong>
+            <span>気になるあなたへ。</span>
+          </h1>
+          <p>仕事終わりに、好きなことを楽しめる身体へ。</p>
+        </div>
       </div>
-      <div className={s.heroOffer}>
-        <ul className={s.chips}>{['肩こり・腰痛','姿勢改善','運動習慣'].map(tag=><li key={tag}>{tag}</li>)}</ul>
-        <p className={s.rate}><span>1回{cost.minutes}分</span><strong>{yen(cost.prices[0])}</strong></p>
+    </div>
+    <div className={h.details}>
+      <div className={h.priceRow}>
+        <ul className={h.tags} aria-label="対応するお悩み">
+          <li>肩こり・腰痛</li><li>姿勢の悩み</li><li>運動習慣</li>
+        </ul>
+        <p className={h.rate}>1回{cost.minutes}分<strong>{cost.prices[0].toLocaleString('ja-JP')}<span>円</span></strong></p>
       </div>
-      <ul className={s.strengths}>
-        {['国家資格者が担当','整体×トレーニング','運動初心者歓迎'].map((text,index)=>{
-          const Icon = strengthIcons[index];
-          return <li key={text}><Icon size={22} aria-hidden="true"/><span>{text}</span></li>;
-        })}
+      <ul className={h.credentials} aria-label="担当者の資格とサービス">
+        <li>{qualifications[0]}・{qualifications[1]}<br/>{qualifications[2]}</li>
+        <li>身体のケア×<br/>パーソナルトレーニング</li>
       </ul>
-      <TrialBanner url={url} location="hero">初回体験のご案内</TrialBanner>
+      <aside className={h.trial} aria-label="初回体験のご案内">
+        <div className={h.trialContent}>
+          <Photo photo={photos.care} className={h.trialPhoto} position="center 54%"
+            sizes="(max-width: 560px) 51vw, (min-width: 900px) 23vw, 286px"/>
+          <div className={h.trialCopy}>
+            {monitor.active && <p className={h.monitor}>モニター協力者限定</p>}
+            <p className={h.duration}>初回<strong>{trial.duration}</strong>分体験</p>
+            <p className={monitor.active ? h.free : h.paid}>{monitor.active ? '無料' : yen(trial.price)}</p>
+            {monitor.active && (
+              <p className={h.conditions}>
+                {sections.final ? <a href="#monitor">撮影・口コミ等の協力条件あり</a> : '撮影・口コミ等の協力条件あり'}
+              </p>
+            )}
+          </div>
+        </div>
+        <Booking url={url} location="hero" className={h.trialButton}/>
+      </aside>
     </div>
   </section>;
 }
@@ -315,6 +342,8 @@ export function YohacLanding({settings}: {settings: SiteSettings}) {
         {settings.legalUrl && <a href={settings.legalUrl} target="_blank" rel="noopener noreferrer">法定表記</a>}
       </footer>
     </main>
-    <div className={s.fixed}><Booking url={url} location="mobile-fixed"/></div>
+    <MobileBookingVisibility className={s.fixed} heroId="yohac-hero">
+      <Booking url={url} location="mobile-fixed"/>
+    </MobileBookingVisibility>
   </div>;
 }
