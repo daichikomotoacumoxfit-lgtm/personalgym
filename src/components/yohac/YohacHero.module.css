@@ -243,12 +243,13 @@
 
 .trial .conditions {
   font-size: 3.02cqw;
-  line-height: 1.25;
+  line-height: 1;
+  margin-block: .23em -.98em;
   font-weight: 800;
   letter-spacing: -.04em;
 }
 
-.conditions a { text-decoration: underline; text-underline-offset: .18em; }
+.conditions a { text-decoration: underline; text-underline-offset: .08em; }
 
 .trial .trialButton {
   margin: 3.55cqw 3cqw 0;

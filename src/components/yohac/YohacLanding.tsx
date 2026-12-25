@@ -62,6 +62,7 @@ function BrandLogo({ className = '' }: { className?: string }) {
 
 function Hero({url}: {url: string}) {
   const { courses: [cost], qualifications, trial, monitor, sections } = yohac;
+  const monitorConditions = <>撮影・アンケート・掲載への<br/>協力が条件</>;
   return <section id="yohac-hero" className={h.hero} aria-labelledby="yohac-title">
     <header className={h.header}>
       <BrandLogo className={h.logo}/>
@@ -103,7 +104,7 @@ function Hero({url}: {url: string}) {
             <p className={monitor.active ? h.free : h.paid}>{monitor.active ? '無料' : yen(trial.price)}</p>
             {monitor.active && (
               <p className={h.conditions}>
-                {sections.final ? <a href="#monitor">撮影・口コミ等の協力条件あり</a> : '撮影・口コミ等の協力条件あり'}
+                {sections.final ? <a href="#monitor">{monitorConditions}（詳細）</a> : monitorConditions}
               </p>
             )}
           </div>
@@ -268,7 +269,7 @@ function FAQ() {
     <div className={s.faq}>{yohac.faq.map(({question,answer},i)=><article key={question}>
       <h3><span className={s.questionMark} aria-hidden="true">?</span><span>{question}</span></h3>
       <p>{i===7
-        ? `初回体験は${yohac.trial.duration}分${yen(yohac.trial.price)}です。${yohac.monitor.active ? '姿勢・動作の撮影やアンケート、SNS・LPへの掲載などにご協力いただけるモニターの方は、無料でご体験いただけます。' : ''}`
+        ? `初回体験は${yohac.trial.duration}分${yen(yohac.trial.price)}です。${yohac.monitor.active ? `姿勢・動作の撮影、体験後のアンケート、YOHACのLP・SNSへの掲載にご協力いただけるモニターの方は、無料でご体験いただけます。${yohac.monitor.externalReviewNotice}` : ''}`
         : answer}</p>
     </article>)}</div>
   </section>;
@@ -290,7 +291,7 @@ function Final({url}: {url: string}) {
         <div className={s.conditions}>
           <h4>モニター協力条件</h4>
           <ul>{monitor.requirements.map(item=><li key={item}>{item}</li>)}</ul>
-          <p className={s.fine}>※顔出しの有無や掲載内容については事前にご相談させていただきます。</p>
+          <p className={s.fine}>{monitor.externalReviewNotice}<br/>※顔出しの有無や掲載内容については事前にご相談させていただきます。</p>
         </div>
       </>}
       <ul className={s.chips}><li>入会金・月会費なし</li><li>無理な勧誘なし</li><li>運動初心者歓迎</li></ul>

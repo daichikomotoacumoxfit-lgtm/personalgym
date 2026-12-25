@@ -34,7 +34,8 @@ export const yohac = {
   trial: { duration: 90, price: 5000 },
   monitor: {
     active: true,
-    requirements: ['姿勢・動作のBefore/After撮影', '体験後のアンケート', 'お客様の声の掲載', 'SNS・LPへの写真や動画の掲載'],
+    requirements: ['姿勢・動作のBefore/After撮影', '体験後のアンケート', 'YOHACのLP・SNSへのお客様の声の掲載', 'SNS・LPへの写真や動画の掲載'],
+    externalReviewNotice: 'Googleマップなど外部サイトへの口コミ投稿は、無料体験の条件に含まれません。',
   },
   ticketValidityMonths: 6,
   courses: [
