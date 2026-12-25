@@ -84,7 +84,7 @@
 .reason .prose { margin-top: 12px; }
 .caseStudy { background: var(--paper); border: 1px solid var(--line); padding: 15px; margin-top: 15px; }
 .reviews h3 { color: var(--rust); }
-.reviews blockquote { margin: 9px 0 0; white-space: pre-wrap; font-size: clamp(14px, 3.6vw, 16px); line-height: 1.85; }
+.caseStudy blockquote { margin: 9px 0 0; white-space: pre-wrap; font-size: clamp(14px, 3.6vw, 16px); line-height: 1.85; }
 .reviewNote { max-width: 760px; margin: 12px auto 0; }
 .casePhotos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; }
 

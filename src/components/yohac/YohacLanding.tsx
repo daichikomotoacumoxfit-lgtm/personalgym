@@ -4,12 +4,14 @@ import type { ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, MapPin } from 'lucide-react';
 import { Analytics } from '../Interactions';
 import { MobileBookingVisibility } from './MobileBookingVisibility';
+import { ReviewCarousel } from './ReviewCarousel';
 import { SessionReels } from './SessionReels';
 import { customerReviews } from '@/content/customer-reviews';
 import { areaLabel, photos, yen, yohac, type YohacPhoto } from '@/content/yohac';
 import type { SiteSettings } from '@/types/cms';
 import s from './YohacLanding.module.css';
 import h from './YohacHero.module.css';
+import reviewStyles from './ReviewCarousel.module.css';
 
 const featurePhotos = [photos.consultation, photos.training, photos.care];
 const reasonPhotos = [photos.coach, photos.recovery, photos.oneToOne];
@@ -159,14 +161,11 @@ function Recommendations() {
 function Reviews() {
   if (!customerReviews.length && !yohac.caseStudies.length) return null;
   return <section id="reviews" className={`${s.section} ${s.reviews}`} aria-labelledby="yohac-reviews-title">
-    <header className={s.intro}>
+    <header className={reviewStyles.header}>
       <h2 id="yohac-reviews-title">お客様の声</h2>
-      <p>身体が変わることで、毎日がどう変わるのか。実際にサービスを受けたお客様の声をご紹介します。</p>
+      <p>実際にご利用いただいた方の声</p>
     </header>
-    {customerReviews.map(review => <article key={review.title} className={s.caseStudy}>
-      <h3>{review.title}</h3>
-      <blockquote>「{review.quote}」</blockquote>
-    </article>)}
+    {customerReviews.length > 0 && <ReviewCarousel reviews={customerReviews}/>}
     {yohac.caseStudies.map(item=><article key={item.initials + item.quote} className={s.caseStudy}>
       <div className={s.casePhotos}>
         <figure><Photo photo={item.before} sizes="240px"/><figcaption>Before</figcaption></figure>
