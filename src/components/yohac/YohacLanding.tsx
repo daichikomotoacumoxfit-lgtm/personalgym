@@ -71,7 +71,7 @@ function Hero({url}: {url: string}) {
     </header>
     <div className={h.visual}>
       <div className={h.stage}>
-        <Photo photo={photos.guidance} priority className={h.heroPhoto} position="center 60%"
+        <Photo photo={photos.guidance} priority className={h.heroPhoto} position="center var(--hero-photo-y, 60%)"
           sizes="(min-width: 1440px) 810px, (min-width: 900px) 56vw, (max-width: 560px) 100vw, 560px"/>
         <div className={h.copy}>
           <h1 id="yohac-title">

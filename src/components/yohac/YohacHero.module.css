@@ -267,6 +267,40 @@
 .trial .trialButton:hover { background: #692009; }
 .trialButton svg { width: 6.1cqw; height: 6.1cqw; flex: none; }
 
+@media (max-width: 560px) {
+  .stage {
+    /* Reserve room for the header, pricing, credentials and trial in the initial viewport. */
+    height: clamp(66cqw, calc(100svh - var(--hero-reserved-height, 110cqw) - env(safe-area-inset-bottom)), 109.35cqw);
+  }
+
+  .stage .heroPhoto { height: min(68cqw, 62.2%); }
+}
+
+@media (max-width: 560px) and (min-aspect-ratio: 1/2) {
+  .stage { --hero-photo-y: 48%; }
+  .heroPhoto img { transform: scale(1.05); }
+
+  .copy { bottom: 4.1cqw; isolation: isolate; }
+  .copy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -9cqw -4.8cqw 0 -5.2cqw;
+    background: linear-gradient(transparent, #572009d9 11cqw, #572009b3 20cqw, transparent 42cqw);
+  }
+
+  .copy h1 span:first-child { font-size: 7.1cqw; }
+  .copy h1 strong { font-size: 11.8cqw; }
+  .copy h1 span:last-child { font-size: 8.8cqw; }
+  .copy p { margin-top: 2.6cqw; font-size: 3.9cqw; }
+}
+
+@media (max-width: 560px) and (min-aspect-ratio: 9/16) {
+  .hero { --hero-reserved-height: 104cqw; }
+  .priceRow { min-height: 10.5cqw; }
+  .credentials { min-height: 14.5cqw; }
+}
+
 @media (min-width: 900px) {
   .hero {
     display: grid;
