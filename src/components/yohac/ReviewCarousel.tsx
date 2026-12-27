@@ -3,6 +3,7 @@
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import type { CustomerReview } from '@/content/customer-reviews';
+import { JapaneseText } from './JapaneseText';
 import s from './ReviewCarousel.module.css';
 
 function ReviewCard({ review }: { review: CustomerReview }) {
@@ -17,8 +18,10 @@ function ReviewCard({ review }: { review: CustomerReview }) {
         <span className={s.quotation} aria-hidden="true">“</span>
         {review.age && <p className={s.age}>{review.age}</p>}
         <blockquote className={s.excerpt}>
-          {start === -1 ? review.excerpt : <>
-            {review.excerpt.slice(0, start)}<mark>{review.excerpt.slice(start, end)}</mark>{review.excerpt.slice(end)}
+          {start === -1 ? <JapaneseText>{review.excerpt}</JapaneseText> : <>
+            <JapaneseText>{review.excerpt.slice(0, start)}</JapaneseText>
+            <mark><JapaneseText>{review.excerpt.slice(start, end)}</JapaneseText></mark>
+            <JapaneseText>{review.excerpt.slice(end)}</JapaneseText>
           </>}
         </blockquote>
         <button className={s.readMore} type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
@@ -27,12 +30,12 @@ function ReviewCard({ review }: { review: CustomerReview }) {
       </article>
       <dialog ref={dialog} className={s.dialog} aria-labelledby={titleId}>
         <div className={s.dialogHeader}>
-          <h3 id={titleId}>{review.title}</h3>
+          <h3 id={titleId}><JapaneseText>{review.title}</JapaneseText></h3>
           <form method="dialog">
             <button className={s.close} aria-label="閉じる"><X size={21} aria-hidden="true"/></button>
           </form>
         </div>
-        <blockquote className={s.fullQuote}>{review.quote}</blockquote>
+        <blockquote className={s.fullQuote}><JapaneseText>{review.quote}</JapaneseText></blockquote>
       </dialog>
     </li>
   );

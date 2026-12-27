@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, MapPin } from 'lucide-react';
 import { Analytics } from '../Interactions';
+import { JapaneseText } from './JapaneseText';
 import { MobileBookingVisibility } from './MobileBookingVisibility';
 import { ReviewCarousel } from './ReviewCarousel';
 import { SessionReels } from './SessionReels';
@@ -42,7 +43,7 @@ function TrialBanner({ url, location, children }: { url: string; location: strin
         <p className={s.bannerMessage}>{children}</p>
         {monitor.active && <p className={s.monitorTag}>モニター協力者限定</p>}
         <p className={s.bannerPrice}>初回{trial.duration}分体験 <strong>{monitor.active ? '無料' : yen(trial.price)}</strong></p>
-        {monitor.active && <p className={s.fine}>通常{yen(trial.price)}{yohac.sections.final && <> · <a href="#monitor">モニター協力条件</a></>}</p>}
+        {monitor.active && <p className={s.fine}>通常{yen(trial.price)}{yohac.sections.final && <> · <a href="#monitor"><JapaneseText>モニター協力条件</JapaneseText></a></>}</p>}
       </div>
       <Photo photo={photos.consultation} className={s.bannerPhoto} sizes="(max-width: 520px) 21vw, 115px"/>
     </div>
@@ -122,11 +123,11 @@ function Concerns() {
       <h2 id="concerns-title">こんなお悩みありませんか？</h2>
     </header>
     <ol className={s.concerns}>
-      {yohac.concerns.map((text, i)=><li key={text}><span>{number(i)}</span><p>{text}</p></li>)}
+      {yohac.concerns.map((text, i)=><li key={text}><span>{number(i)}</span><p><JapaneseText>{text}</JapaneseText></p></li>)}
     </ol>
     <div className={s.transition}>
       <p>そのお悩みに…</p>
-      <p className={s.band}>YOHACは整体とトレーニングの<br/>両面からアプローチします！</p>
+      <p className={s.band}><JapaneseText>YOHACは整体とトレーニングの</JapaneseText><br/>両面からアプローチします！</p>
       <ChevronDown aria-hidden="true"/>
     </div>
   </section>;
@@ -138,11 +139,11 @@ function Stories({ numbered = false }: { numbered?: boolean }) {
   return <div className={s.stories}>
     {stories.map((story, i)=><article key={story.title} className={numbered ? s.reason : s.feature}>
       {numbered
-        ? <h3 className={s.reasonTitle}><span><small>POINT</small>{number(i)}</span><b>{story.title}</b></h3>
+        ? <h3 className={s.reasonTitle}><span><small>POINT</small>{number(i)}</span><b><JapaneseText>{story.title}</JapaneseText></b></h3>
         : null}
       <Photo photo={images[i]}/>
-      {!numbered && <h2>{story.title}</h2>}
-      <div className={s.prose}>{story.paragraphs.map(p=><p key={p}>{p}</p>)}</div>
+      {!numbered && <h2><JapaneseText>{story.title}</JapaneseText></h2>}
+      <div className={s.prose}>{story.paragraphs.map(p=><p key={p}><JapaneseText>{p}</JapaneseText></p>)}</div>
     </article>)}
   </div>;
 }
@@ -153,7 +154,7 @@ function Recommendations() {
     <div className={s.recommendations}>
       {yohac.recommendations.map(item=><figure key={item.text}>
         <Photo photo={item.photo}/>
-        <figcaption>{item.text}</figcaption>
+        <figcaption><JapaneseText>{item.text}</JapaneseText></figcaption>
       </figure>)}
     </div>
   </section>;
@@ -173,7 +174,9 @@ function Reviews() {
         <figure><Photo photo={item.after} sizes="240px"/><figcaption>After</figcaption></figure>
       </div>
       <h3>{item.initials}様（{item.ageGroup}）</h3>
-      <p>{item.concern}</p><blockquote>{item.quote}</blockquote><p>{item.change}</p>
+      <p><JapaneseText>{item.concern}</JapaneseText></p>
+      <blockquote><JapaneseText>{item.quote}</JapaneseText></blockquote>
+      <p><JapaneseText>{item.change}</JapaneseText></p>
     </article>)}
     {customerReviews.length > 0 && <p className={`${s.fine} ${s.reviewNote}`}>お客様ご本人の感想です。感じ方には個人差があります。</p>}
   </section>;
@@ -183,12 +186,16 @@ function TrialDetails({url}: {url: string}) {
   const { trial, monitor } = yohac;
   return <section className={s.section}>
     <article className={s.card}>
-      <h2 className={s.cardHeading}>初回体験トレーニング</h2>
+      <h2 className={s.cardHeading}><JapaneseText>初回体験トレーニング</JapaneseText></h2>
       <div className={s.cardBody}>
         <p className={s.trialRate}>{trial.duration}分 {monitor.active && '通常'}{yen(trial.price)}</p>
         {monitor.active && <p className={s.trialFree}><span>モニター協力者限定</span>初回体験0円</p>}
         <ul className={s.chips}>{['カウンセリング','身体のチェック','整体×トレーニング'].map(label=><li key={label}>{label}</li>)}</ul>
-        <div className={s.prose}><p>まずは試してみたいという方のための体験プランです。</p><p>運動初心者や身体に不安がある方も、お気軽にご参加ください。</p><p>STORES予約ページからお申し込みいただけます。</p></div>
+        <div className={s.prose}>
+          <p>まずは試してみたいという方のための体験プランです。</p>
+          <p><JapaneseText>運動初心者や身体に不安がある方も、お気軽にご参加ください。</JapaneseText></p>
+          <p><JapaneseText>STORES予約ページからお申し込みいただけます。</JapaneseText></p>
+        </div>
         <Booking url={url} location="trial"/>
       </div>
     </article>
@@ -199,7 +206,7 @@ function Pricing() {
   return <section className={`${s.section} ${s.pricing}`} id="price">
     <h2 className={s.sectionTitle}>コース・料金</h2>
     {yohac.courses.map(course=><article className={s.card} key={course.minutes}>
-      <h3 className={s.cardHeading}><small>{course.lead}</small>{course.minutes}分コース</h3>
+      <h3 className={s.cardHeading}><small><JapaneseText>{course.lead}</JapaneseText></small>{course.minutes}分コース</h3>
       <div className={s.cardBody}>
         <dl className={s.coursePrices}>
           {course.prices.map((price,i)=>{
@@ -208,12 +215,12 @@ function Pricing() {
               <dd>{yen(price)}{sessions>1&&<small>（1回あたり{yen(price/sessions)}）</small>}</dd></div>;
           })}
         </dl>
-        <p>{course.description}</p>
+        <p><JapaneseText>{course.description}</JapaneseText></p>
       </div>
     </article>)}
     <div className={s.priceNote}>
       <ul className={s.chips}><li>入会金・月会費なし</li><li>都度払いOK</li><li>回数券の有効期限は{yohac.ticketValidityMonths}ヶ月</li></ul>
-      <p>整体のみのご利用も可能です。</p>
+      <p><JapaneseText>整体のみのご利用も可能です。</JapaneseText></p>
     </div>
   </section>;
 }
@@ -227,10 +234,10 @@ function Trainer() {
       <h3>{yohac.trainer}</h3>
       <p className={s.trainerBrand}>{yohac.name}</p>
       <dl className={s.credentials}>
-        <div><dt>国家資格</dt><dd>{yohac.qualifications.join('・')}</dd></div>
+        <div><dt>国家資格</dt><dd><JapaneseText>{yohac.qualifications.join('・')}</JapaneseText></dd></div>
         <div><dt>その他の資格</dt><dd>{yohac.otherQualifications.join('・')}</dd></div>
       </dl>
-      <div className={s.prose}>{yohac.greeting.map(p=><p key={p}>{p}</p>)}</div>
+      <div className={s.prose}>{yohac.greeting.map(p=><p key={p}><JapaneseText>{p}</JapaneseText></p>)}</div>
     </article>
   </section>;
 }
@@ -241,13 +248,13 @@ function Access({url}: {url: string}) {
     <article className={s.access}>
       {yohac.facility && <Photo photo={yohac.facility}/>}
       <h3>{yohac.name}</h3>
-      <p>整体×パーソナルトレーニング</p>
+      <p><JapaneseText>整体×パーソナルトレーニング</JapaneseText></p>
       <dl className={s.areas}>{yohac.areas.map((area,i)=><div key={area}>
         <dt>{i===0?'メインエリア':'サブエリア'}</dt><dd><MapPin size={17} aria-hidden="true"/>{area}</dd>
       </div>)}</dl>
-      <p>各エリアのレンタルジムを利用してサービスを提供しています。</p>
+      <p><JapaneseText>各エリアのレンタルジムを利用してサービスを提供しています。</JapaneseText></p>
       <ul className={s.chips}><li>完全予約制</li><li>マンツーマン指導</li></ul>
-      <p>STORES予約ページからご希望の日程をお申し込みください。<br/>日程調整後、ご予約を確定いたします。</p>
+      <p><JapaneseText>STORES予約ページからご希望の日程をお申し込みください。</JapaneseText><br/>日程調整後、ご予約を確定いたします。</p>
       <Booking url={url} location="access"/>
     </article>
   </section>;
@@ -258,7 +265,7 @@ function Flow() {
     <h2 className={s.band}>初回体験の流れ</h2>
     <ol className={s.flow}>{yohac.flow.map((step,i)=><li key={step.title}>
       <span>STEP <b>{number(i)}</b></span>
-      <div><h3>{step.title}</h3><p>{step.description}</p></div>
+      <div><h3><JapaneseText>{step.title}</JapaneseText></h3><p><JapaneseText>{step.description}</JapaneseText></p></div>
     </li>)}</ol>
   </section>;
 }
@@ -267,10 +274,10 @@ function FAQ() {
   return <section className={s.section} id="faq">
     <h2 className={s.sectionTitle}>よくある質問</h2>
     <div className={s.faq}>{yohac.faq.map(({question,answer},i)=><article key={question}>
-      <h3><span className={s.questionMark} aria-hidden="true">?</span><span>{question}</span></h3>
-      <p>{i===7
+      <h3><span className={s.questionMark} aria-hidden="true">?</span><span><JapaneseText>{question}</JapaneseText></span></h3>
+      <p><JapaneseText>{i===7
         ? `初回体験は${yohac.trial.duration}分${yen(yohac.trial.price)}です。${yohac.monitor.active ? `姿勢・動作の撮影、体験後のアンケート、YOHACのLP・SNSへの掲載にご協力いただけるモニターの方は、無料でご体験いただけます。${yohac.monitor.externalReviewNotice}` : ''}`
-        : answer}</p>
+        : answer}</JapaneseText></p>
     </article>)}</div>
   </section>;
 }
@@ -280,8 +287,8 @@ function Final({url}: {url: string}) {
   return <section className={s.final} id="monitor">
     <div className={s.intro}>
       <p>運動した方がいいのは分かっている。<br/>でも、何をすればいいか分からない。<br/>自分一人では続かない。</p>
-      <p>そんな毎日を変えるために<br/>まずは一歩を踏み出してみませんか？</p>
-      <h2>その場しのぎのケアから<br/>卒業する身体づくり。</h2>
+      <p>そんな毎日を変えるために<wbr/>まずは一歩を踏み出してみませんか？</p>
+      <h2>その場しのぎのケアから<br/><JapaneseText>卒業する身体づくり。</JapaneseText></h2>
       <p><span className={s.phrase}>仕事終わりに、</span><span className={s.phrase}>好きなことを楽しめる身体へ。</span></p>
     </div>
     <div className={s.finalOffer}>
@@ -308,16 +315,21 @@ export function YohacLanding({settings}: {settings: SiteSettings}) {
     <a href="#yohac-main" className={s.skip}>本文へスキップ</a>
     <main id="yohac-main" className={s.main}>
       <Hero url={url}/>
-      <div className={s.section}><TrialBanner url={url} location="concerns"><span className={s.phrase}>カウンセリング・身体のチェックから</span><br/><span className={s.phrase}>整体・トレーニングまで体験できます！</span></TrialBanner></div>
+      <div className={s.section}>
+        <TrialBanner url={url} location="concerns">
+          <JapaneseText>カウンセリング・身体のチェックから</JapaneseText><br/>
+          <JapaneseText>整体・トレーニングまで体験できます！</JapaneseText>
+        </TrialBanner>
+      </div>
       {sections.concerns && <Concerns/>}
       {sections.features && <div className={s.section}><Stories/></div>}
       {sections.recommendations && <Recommendations/>}
       <section className={s.section}>
-        <TrialBanner url={url} location="reasons">身体のケアから運動まで<br/>国家資格者がマンツーマンでサポート！</TrialBanner>
+        <TrialBanner url={url} location="reasons"><JapaneseText>身体のケアから運動まで</JapaneseText><br/><JapaneseText>国家資格者がマンツーマンでサポート！</JapaneseText></TrialBanner>
         {sections.reasons && <>
           <header className={s.intro}>
             <h2>YOHACが選ばれる3つの理由</h2>
-            <p>整体だけでも、筋トレだけでもない。<br/>運動の大切さは分かっていても一人では始められない方のための身体づくりをサポートします。</p>
+            <p><JapaneseText>整体だけでも、筋トレだけでもない。</JapaneseText><br/><JapaneseText>運動の大切さは分かっていても一人では始められない方のための身体づくりをサポートします。</JapaneseText></p>
           </header>
           <Stories numbered/>
         </>}

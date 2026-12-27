@@ -62,7 +62,7 @@
 .concerns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; max-width: 465px; margin-inline: auto; }
 .concerns li { display: grid; align-content: center; justify-items: center; width: 100%; aspect-ratio: 1; text-align: center; padding: 7px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); }
 .concerns li:last-child { grid-column: 1 / -1; width: calc((100% - 11px) / 2); justify-self: center; }
-.concerns span { font: italic 700 clamp(25px, 6vw, 41px) Georgia, serif; color: var(--rust); }
+.concerns li > span { font: italic 700 clamp(25px, 6vw, 41px) Georgia, serif; color: var(--rust); }
 .concerns p { white-space: pre-line; font-weight: 750; font-size: clamp(11px, 3vw, 15px); line-height: 1.5; }
 .transition { text-align: center; margin-top: 23px; }
 .transition p:first-child { color: var(--rust); font-weight: 800; margin-bottom: 6px; }
@@ -78,7 +78,7 @@
 .recommendations figure, .casePhotos figure { margin: 0; }
 .recommendations figcaption { white-space: pre-line; text-align: center; font-size: 15px; font-weight: 750; margin-top: 8px; }
 .reasonTitle { display: flex; align-items: stretch; gap: 9px; white-space: pre-line; background: var(--gradient); margin-bottom: 8px; }
-.reasonTitle span { display: grid; place-content: center; padding: 4px 7px; color: var(--rust); background: #fff0c6; font: italic 700 25px/1 Georgia, serif; }
+.reasonTitle > span { display: grid; place-content: center; padding: 4px 7px; color: var(--rust); background: #fff0c6; font: italic 700 25px/1 Georgia, serif; }
 .reasonTitle small { font: 750 9px/1.25 Arial, sans-serif; }
 .reasonTitle b { padding: 6px 4px 6px 0; }
 .reason .prose { margin-top: 12px; }
@@ -166,8 +166,15 @@
 .prose p, .faq p, .flow p { text-wrap: pretty; }
 .feature .photo { aspect-ratio: 1.6; }
 
-@media (max-width: 375px) {
-  .bannerMessage .phrase { display: inline; }
+@media (max-width: 767px) {
+  .main > :not(:first-child) :is(h2, h3, h4, p, blockquote, li, dt, dd, figcaption) {
+    overflow-wrap: break-word;
+    word-break: auto-phrase;
+  }
+
+  .main > :not(:first-child) :is(h4, .band, .cardHeading small) { text-wrap: balance; }
+  .main > :not(:first-child) :is(p, blockquote) { text-wrap: pretty; }
+  .main > :not(:first-child) .bannerMessage { text-wrap: balance; }
 }
 
 @media (min-width: 900px) {
