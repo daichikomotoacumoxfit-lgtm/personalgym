@@ -31,7 +31,7 @@ export const yohac = {
   areas: ['大井町', '五反田'],
   qualifications: ['はり師', 'きゅう師', 'あん摩マッサージ指圧師'],
   otherQualifications: ['臨床栄養医学指導士'],
-  trial: { duration: 90, price: 5000 },
+  trial: { duration: 90, price: 9_800 },
   monitor: {
     active: true,
     requirements: ['姿勢・動作のBefore/After撮影', '体験後のアンケート', 'YOHACのLP・SNSへのお客様の声の掲載', 'SNS・LPへの写真や動画の掲載'],
