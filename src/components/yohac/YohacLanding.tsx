@@ -111,7 +111,7 @@ function Hero({url}: {url: string}) {
             {monitor.active && <p className={h.monitor}>モニター協力者限定</p>}
             <p className={h.duration}>初回<strong>{trial.duration}</strong>分体験</p>
             {monitor.active && (
-              <p className={h.regularTrialPrice}>通常<strong>{yen(trial.price)}</strong></p>
+              <p className={h.regularTrialPrice}>通常<strong>{yen(9_800)}</strong></p>
             )}
             <p className={monitor.active ? h.free : h.paid}>{monitor.active ? '無料' : yen(trial.price)}</p>
           </div>

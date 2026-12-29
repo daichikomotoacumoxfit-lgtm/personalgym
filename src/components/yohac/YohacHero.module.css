@@ -238,7 +238,18 @@
   line-height: 1;
 }
 
-.regularTrialPrice strong { font-size: 1.25em; font-weight: 950; }
+.regularTrialPrice strong { position: relative; font-size: 1.25em; font-weight: 950; }
+.regularTrialPrice strong::after {
+  content: "";
+  position: absolute;
+  inset-inline: -.12em;
+  top: 53%;
+  height: max(2px, .08em);
+  border-radius: 999px;
+  background: #D62222;
+  transform: rotate(-9deg);
+  pointer-events: none;
+}
 
 .trial .free, .trial .paid { font-weight: 950; line-height: 1; }
 .trial .free { color: #D62222; font-size: 19.85cqw; line-height: .95; letter-spacing: .07em; }
