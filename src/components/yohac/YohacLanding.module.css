@@ -56,16 +56,16 @@
   gap: 8px;
   min-height: 50px;
   padding: 8px 14px;
-  background: #a04419;
-  color: #fff;
+  background: #00875A;
+  color: #FFFFFF;
   border-radius: 99px;
-  box-shadow: inset 0 -2px #61260b69, 0 3px 9px #77301626;
+  box-shadow: inset 0 -2px rgba(0, 107, 71, .25), 0 3px 9px rgba(0, 107, 71, .25);
   text-align: center;
   font-weight: 800;
   font-size: clamp(14px, 4vw, 17px);
 }
-.booking:hover { background: #823313; }
-.booking:focus-visible { outline: 3px solid #753318; outline-offset: 3px; }
+.booking:hover { background: #006B47; }
+.booking:focus-visible { outline: 3px solid #006B47; outline-offset: 3px; }
 .bookingLabel { grid-column: 2; line-height: 1.25; }
 .bookingLabel small { display: block; margin-bottom: 2px; font-size: .7rem; font-weight: 700; }
 .booking > svg { grid-column: 3; justify-self: center; }
@@ -78,9 +78,10 @@
     z-index: -1;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(110deg, transparent 28%, #fff4dd19 50%, transparent 72%);
+    background: linear-gradient(110deg, transparent 28%, #ffffff19 50%, transparent 72%);
+    mask-image: linear-gradient(#000, transparent 12%, transparent 88%, #000);
     transform: translateX(-110%);
-    animation: booking-shine 8s ease-in-out 3;
+    animation: booking-shine 4s ease-in-out infinite;
   }
 
   @keyframes booking-shine {

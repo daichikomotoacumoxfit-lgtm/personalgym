@@ -251,9 +251,9 @@
   font-weight: 700;
 }
 
-.trial .free, .trial .paid { color: var(--hero-orange); font-weight: 950; line-height: 1; }
-.trial .free { margin-inline-start: .4cqw; font-size: 19.7cqw; line-height: .95; letter-spacing: .075em; }
-.trial .paid { font-size: 10.6cqw; }
+.trial .free, .trial .paid { font-weight: 950; line-height: 1; }
+.trial .free { color: #D62222; margin-inline-start: .4cqw; font-size: 19.7cqw; line-height: .95; letter-spacing: .075em; }
+.trial .paid { color: var(--hero-orange); font-size: 10.6cqw; }
 
 .trial .conditions {
   font-size: 3.02cqw;
