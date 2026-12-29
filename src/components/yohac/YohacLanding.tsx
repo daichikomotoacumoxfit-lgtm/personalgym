@@ -47,17 +47,28 @@ function BookingPrompt({ url, location }: { url: string; location: string }) {
   </div>;
 }
 
-function TrialBanner({ children }: { children: ReactNode }) {
+function TrialBanner({ children, featured = false }: { children: ReactNode; featured?: boolean }) {
   const { trial, monitor } = yohac;
-  return <aside className={s.banner} aria-label="初回体験のご案内">
+  const message = <p className={s.bannerMessage}>{children}</p>;
+  const terms = yohac.sections.final && <a href="#monitor"><JapaneseText>モニター協力条件</JapaneseText></a>;
+  return <aside className={featured ? `${s.banner} ${s.featuredBanner}` : s.banner} aria-label="初回体験のご案内">
+    {featured && message}
     <div className={s.bannerTop}>
       <div>
-        <p className={s.bannerMessage}>{children}</p>
+        {!featured && message}
         {monitor.active && <p className={s.monitorTag}>モニター協力者限定</p>}
-        <p className={s.bannerPrice}>初回{trial.duration}分体験 <strong>{monitor.active ? '無料' : yen(trial.price)}</strong></p>
-        {monitor.active && <p className={s.fine}>通常{yen(trial.price)}{yohac.sections.final && <> · <a href="#monitor"><JapaneseText>モニター協力条件</JapaneseText></a></>}</p>}
+        {featured && monitor.active && <p className={s.bannerReference}>通常 <strong>{yen(trial.price)}</strong></p>}
+        <p className={s.bannerPrice}>
+          <span>初回{trial.duration}分体験</span>{' '}
+          <strong className={monitor.active ? s.bannerFree : undefined}>{monitor.active ? '無料' : yen(trial.price)}</strong>
+        </p>
+        {monitor.active && (featured
+          ? terms && <p className={s.fine}>{terms}</p>
+          : <p className={s.fine}>通常{yen(trial.price)}{terms && <> · {terms}</>}</p>
+        )}
       </div>
-      <Photo photo={photos.consultation} className={s.bannerPhoto} sizes="(max-width: 520px) 21vw, 115px"/>
+      <Photo photo={photos.consultation} className={s.bannerPhoto}
+        sizes={featured ? '(max-width: 560px) 28vw, 180px' : '(max-width: 520px) 21vw, 115px'}/>
     </div>
   </aside>;
 }
@@ -326,7 +337,7 @@ export function YohacLanding({settings}: {settings: SiteSettings}) {
       {sections.features && <div className={s.section}><Stories/></div>}
       {sections.recommendations && <Recommendations/>}
       <section className={s.section}>
-        <TrialBanner><JapaneseText>身体のケアから運動まで</JapaneseText><br/><JapaneseText>国家資格者がマンツーマンでサポート！</JapaneseText></TrialBanner>
+        <TrialBanner featured><JapaneseText>身体のケアから運動まで</JapaneseText><br/><JapaneseText>国家資格者がマンツーマンでサポート！</JapaneseText></TrialBanner>
         {sections.reasons && <>
           <header className={s.intro}>
             <h2>YOHACが選ばれる3つの理由</h2>
