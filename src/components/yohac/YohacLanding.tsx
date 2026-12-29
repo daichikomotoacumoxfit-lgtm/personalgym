@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown, MapPin } from 'lucide-react';
 import { Analytics } from '../Interactions';
 import { JapaneseText } from './JapaneseText';
 import { MobileBookingVisibility } from './MobileBookingVisibility';
+import { CourseComparison } from './CourseComparison';
 import { ReviewCarousel } from './ReviewCarousel';
 import { SessionReels } from './SessionReels';
 import { customerReviews } from '@/content/customer-reviews';
@@ -27,15 +28,26 @@ function Photo({ photo, priority = false, className = '', sizes = '(max-width: 5
   </div>;
 }
 
-function Booking({ url, location, className = '' }: { url: string; location: string; className?: string }) {
-  const Arrow = location === 'hero' ? ArrowRight : ArrowUpRight;
+function Booking({ url, location, className = '', showCondition = false, describedBy }: {
+  url: string; location: string; className?: string; showCondition?: boolean; describedBy?: string;
+}) {
   return <a className={`${s.booking} ${className}`} href={url} target="_blank" rel="noopener noreferrer"
-    data-booking data-location={location}>
-    初回体験を予約する <Arrow size={18} aria-hidden="true"/>
+    data-booking data-location={location} aria-describedby={describedBy}>
+    <span className={s.bookingLabel}>
+      {showCondition && yohac.monitor.active && <small>モニター協力者限定</small>}
+      {yohac.monitor.active ? '無料体験を予約する' : '初回体験を予約する'}
+    </span>
+    <ArrowRight size={20} aria-hidden="true"/>
   </a>;
 }
 
-function TrialBanner({ url, location, children }: { url: string; location: string; children: ReactNode }) {
+function BookingPrompt({ url, location }: { url: string; location: string }) {
+  return <div className={s.bookingPrompt}>
+    <Booking url={url} location={location} showCondition/>
+  </div>;
+}
+
+function TrialBanner({ children }: { children: ReactNode }) {
   const { trial, monitor } = yohac;
   return <aside className={s.banner} aria-label="初回体験のご案内">
     <div className={s.bannerTop}>
@@ -47,7 +59,6 @@ function TrialBanner({ url, location, children }: { url: string; location: strin
       </div>
       <Photo photo={photos.consultation} className={s.bannerPhoto} sizes="(max-width: 520px) 21vw, 115px"/>
     </div>
-    <Booking url={url} location={location}/>
   </aside>;
 }
 
@@ -68,7 +79,7 @@ function Hero({url}: {url: string}) {
     <header className={h.header}>
       <BrandLogo className={h.logo}/>
       <p className={h.category}>デスクワーカーのための<br/>身体のケア×パーソナルトレーニング</p>
-      <p className={h.area}>{areaLabel}</p>
+      <p className={h.area}><MapPin aria-hidden="true"/>{areaLabel}</p>
     </header>
     <div className={h.visual}>
       <div className={h.stage}>
@@ -102,15 +113,17 @@ function Hero({url}: {url: string}) {
           <div className={h.trialCopy}>
             {monitor.active && <p className={h.monitor}>モニター協力者限定</p>}
             <p className={h.duration}>初回<strong>{trial.duration}</strong>分体験</p>
+            {monitor.active && <p className={h.regularTrialPrice}>通常価格 {yen(trial.price)}</p>}
             <p className={monitor.active ? h.free : h.paid}>{monitor.active ? '無料' : yen(trial.price)}</p>
             {monitor.active && (
-              <p className={h.conditions}>
+              <p className={h.conditions} id="yohac-hero-monitor">
                 {sections.final ? <a href="#monitor">{monitorConditions}（詳細）</a> : monitorConditions}
               </p>
             )}
           </div>
         </div>
-        <Booking url={url} location="hero" className={h.trialButton}/>
+        <Booking url={url} location="hero" className={h.trialButton}
+          describedBy={monitor.active ? 'yohac-hero-monitor' : undefined}/>
       </aside>
     </div>
   </section>;
@@ -160,7 +173,7 @@ function Recommendations() {
   </section>;
 }
 
-function Reviews() {
+function Reviews({ url }: { url: string }) {
   if (!customerReviews.length && !yohac.caseStudies.length) return null;
   return <section id="reviews" className={`${s.section} ${s.reviews}`} aria-labelledby="yohac-reviews-title">
     <header className={reviewStyles.header}>
@@ -179,10 +192,11 @@ function Reviews() {
       <p><JapaneseText>{item.change}</JapaneseText></p>
     </article>)}
     {customerReviews.length > 0 && <p className={`${s.fine} ${s.reviewNote}`}>お客様ご本人の感想です。感じ方には個人差があります。</p>}
+    <BookingPrompt url={url} location="after-reviews"/>
   </section>;
 }
 
-function TrialDetails({url}: {url: string}) {
+function TrialDetails() {
   const { trial, monitor } = yohac;
   return <section className={s.section}>
     <article className={s.card}>
@@ -196,32 +210,20 @@ function TrialDetails({url}: {url: string}) {
           <p><JapaneseText>運動初心者や身体に不安がある方も、お気軽にご参加ください。</JapaneseText></p>
           <p><JapaneseText>STORES予約ページからお申し込みいただけます。</JapaneseText></p>
         </div>
-        <Booking url={url} location="trial"/>
       </div>
     </article>
   </section>;
 }
 
-function Pricing() {
-  return <section className={`${s.section} ${s.pricing}`} id="price">
+function Pricing({ url }: { url: string }) {
+  return <section className={s.section} id="price">
     <h2 className={s.sectionTitle}>コース・料金</h2>
-    {yohac.courses.map(course=><article className={s.card} key={course.minutes}>
-      <h3 className={s.cardHeading}><small><JapaneseText>{course.lead}</JapaneseText></small>{course.minutes}分コース</h3>
-      <div className={s.cardBody}>
-        <dl className={s.coursePrices}>
-          {course.prices.map((price,i)=>{
-            const sessions=[1,4,8][i];
-            return <div key={sessions}><dt>{sessions===1?'1回':`${sessions}回券`}</dt>
-              <dd>{yen(price)}{sessions>1&&<small>（1回あたり{yen(price/sessions)}）</small>}</dd></div>;
-          })}
-        </dl>
-        <p><JapaneseText>{course.description}</JapaneseText></p>
-      </div>
-    </article>)}
+    <CourseComparison/>
     <div className={s.priceNote}>
       <ul className={s.chips}><li>入会金・月会費なし</li><li>都度払いOK</li><li>回数券の有効期限は{yohac.ticketValidityMonths}ヶ月</li></ul>
       <p><JapaneseText>整体のみのご利用も可能です。</JapaneseText></p>
     </div>
+    <BookingPrompt url={url} location="after-pricing"/>
   </section>;
 }
 
@@ -255,7 +257,7 @@ function Access({url}: {url: string}) {
       <p><JapaneseText>各エリアのレンタルジムを利用してサービスを提供しています。</JapaneseText></p>
       <ul className={s.chips}><li>完全予約制</li><li>マンツーマン指導</li></ul>
       <p><JapaneseText>STORES予約ページからご希望の日程をお申し込みください。</JapaneseText><br/>日程調整後、ご予約を確定いたします。</p>
-      <Booking url={url} location="access"/>
+      <Booking url={url} location="access" showCondition/>
     </article>
   </section>;
 }
@@ -302,7 +304,7 @@ function Final({url}: {url: string}) {
         </div>
       </>}
       <ul className={s.chips}><li>入会金・月会費なし</li><li>無理な勧誘なし</li><li>運動初心者歓迎</li></ul>
-      <Booking url={url} location="final"/>
+      <Booking url={url} location="final" showCondition/>
     </div>
   </section>;
 }
@@ -316,7 +318,7 @@ export function YohacLanding({settings}: {settings: SiteSettings}) {
     <main id="yohac-main" className={s.main}>
       <Hero url={url}/>
       <div className={s.section}>
-        <TrialBanner url={url} location="concerns">
+        <TrialBanner>
           <JapaneseText>カウンセリング・身体のチェックから</JapaneseText><br/>
           <JapaneseText>整体・トレーニングまで体験できます！</JapaneseText>
         </TrialBanner>
@@ -325,20 +327,21 @@ export function YohacLanding({settings}: {settings: SiteSettings}) {
       {sections.features && <div className={s.section}><Stories/></div>}
       {sections.recommendations && <Recommendations/>}
       <section className={s.section}>
-        <TrialBanner url={url} location="reasons"><JapaneseText>身体のケアから運動まで</JapaneseText><br/><JapaneseText>国家資格者がマンツーマンでサポート！</JapaneseText></TrialBanner>
+        <TrialBanner><JapaneseText>身体のケアから運動まで</JapaneseText><br/><JapaneseText>国家資格者がマンツーマンでサポート！</JapaneseText></TrialBanner>
         {sections.reasons && <>
           <header className={s.intro}>
             <h2>YOHACが選ばれる3つの理由</h2>
             <p><JapaneseText>整体だけでも、筋トレだけでもない。</JapaneseText><br/><JapaneseText>運動の大切さは分かっていても一人では始められない方のための身体づくりをサポートします。</JapaneseText></p>
           </header>
           <Stories numbered/>
+          <BookingPrompt url={url} location="reasons"/>
         </>}
       </section>
       <SessionReels/>
-      <div className={s.section}><TrialBanner url={url} location="before-pricing">運動を始めたいけど、なかなか一歩を踏み出せない方へ。まずは{yohac.trial.duration}分の体験から始めてみませんか？</TrialBanner></div>
-      {sections.reviews && <Reviews/>}
-      {sections.trial && <TrialDetails url={url}/>}
-      {sections.pricing && <Pricing/>}
+      <div className={s.section}><TrialBanner>運動を始めたいけど、なかなか一歩を踏み出せない方へ。まずは{yohac.trial.duration}分の体験から始めてみませんか？</TrialBanner></div>
+      {sections.reviews && <Reviews url={url}/>}
+      {sections.trial && <TrialDetails/>}
+      {sections.pricing && <Pricing url={url}/>}
       {sections.trainer && <Trainer/>}
       {sections.access && <Access url={url}/>}
       {sections.flow && <Flow/>}
@@ -355,7 +358,7 @@ export function YohacLanding({settings}: {settings: SiteSettings}) {
       </footer>
     </main>
     <MobileBookingVisibility className={s.fixed} heroId="yohac-hero">
-      <Booking url={url} location="mobile-fixed"/>
+      <Booking url={url} location="mobile-fixed" showCondition/>
     </MobileBookingVisibility>
   </div>;
 }

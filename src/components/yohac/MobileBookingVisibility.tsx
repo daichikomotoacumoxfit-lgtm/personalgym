@@ -7,18 +7,28 @@ export function MobileBookingVisibility({ className, heroId, children }: {
   heroId: string;
   children: ReactNode;
 }) {
-  const [pastHero, setPastHero] = useState(false);
+  const [showBooking, setShowBooking] = useState(false);
 
   useEffect(() => {
     const hero = document.getElementById(heroId);
     if (!hero) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      setPastHero(entry.boundingClientRect.bottom <= 0);
-    });
+    const inlineBookings = hero.parentElement?.querySelectorAll('a[data-booking]');
+    const visibleBookings = new Set<Element>();
+    let pastHero = false;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === hero) pastHero = entry.boundingClientRect.bottom <= 0;
+        else if (entry.intersectionRatio >= .25) visibleBookings.add(entry.target);
+        else visibleBookings.delete(entry.target);
+      }
+      setShowBooking(pastHero && visibleBookings.size === 0);
+    }, { threshold: [0, .25] });
+
     observer.observe(hero);
+    inlineBookings?.forEach(link => observer.observe(link));
     return () => observer.disconnect();
   }, [heroId]);
 
-  return <div className={className} hidden={!pastHero}>{children}</div>;
+  return <div className={className} hidden={!showBooking}>{children}</div>;
 }

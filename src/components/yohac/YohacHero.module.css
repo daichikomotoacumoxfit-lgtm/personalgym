@@ -12,9 +12,9 @@
 
 .header {
   display: grid;
-  grid-template-columns: 29% minmax(0, 1fr) 23.5%;
+  grid-template-columns: 29% minmax(0, 1fr) 25%;
   align-items: center;
-  gap: 2.5%;
+  gap: 1.8%;
   min-height: 12.25cqw;
   padding: 1.9cqw 1cqw 1.9cqw 2.7cqw;
 }
@@ -66,12 +66,17 @@
 .header .category { font-size: 2.66cqw; letter-spacing: -.065em; }
 
 .header .area {
-  padding: 1.4cqw .7cqw 1.4cqw 2cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35cqw;
+  padding: 1.4cqw .7cqw 1.4cqw 1.3cqw;
   clip-path: polygon(9% 0, 100% 0, 92% 100%, 0 100%);
   background: linear-gradient(108deg, #a9550d, #ac4700);
   color: #fffef9;
   text-align: center;
 }
+.area svg { width: 2.6cqw; height: 2.6cqw; flex: none; }
 
 .visual {
   container-type: inline-size;
@@ -201,14 +206,14 @@
 .trialContent {
   position: relative;
   display: grid;
-  min-height: 41.9cqw;
+  min-height: 43cqw;
   align-items: start;
 }
 
 .trialContent .trialPhoto {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 51%;
+  width: 54%;
   aspect-ratio: auto;
   clip-path: polygon(29% 0, 100% 0, 100% 100%, 0 100%);
 }
@@ -217,7 +222,7 @@
 
 .trial .monitor {
   width: 51.5cqw;
-  margin: 0 0 2.8cqw -3.35cqw;
+  margin: 0 0 1cqw -3.35cqw;
   padding: .6cqw 2cqw 1cqw;
   clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
   background: linear-gradient(102deg, #bc5907, #b54b00);
@@ -237,14 +242,23 @@
 }
 
 .duration strong { font-size: 1.4em; line-height: 1; }
+.trial .regularTrialPrice {
+  padding-inline-start: 1.6cqw;
+  margin-top: .45cqw;
+  color: #674637;
+  font-size: 3.25cqw;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
 .trial .free, .trial .paid { color: var(--hero-orange); font-weight: 950; line-height: 1; }
-.trial .free { margin-inline-start: .4cqw; font-size: 20.25cqw; line-height: .97; letter-spacing: .065em; }
+.trial .free { margin-inline-start: .4cqw; font-size: 19.7cqw; line-height: .95; letter-spacing: .075em; }
 .trial .paid { font-size: 10.6cqw; }
 
 .trial .conditions {
   font-size: 3.02cqw;
-  line-height: 1;
-  margin-block: .23em -.98em;
+  line-height: 1.15;
+  margin-block: .38em -.6em;
   font-weight: 800;
   letter-spacing: -.04em;
 }
@@ -254,29 +268,27 @@
 .trial .trialButton {
   margin: 3.55cqw 3cqw 0;
   min-height: max(48px, 13cqw);
-  gap: 2.2cqw;
+  grid-template-columns: 5.5cqw minmax(0, 1fr) 5.5cqw;
+  gap: 1.7cqw;
   padding: 1.1cqw 2cqw;
-  background: linear-gradient(105deg, #862b0a, #752508);
-  color: #fffef8;
   font-size: 6.7cqw;
   line-height: 1.2;
   font-weight: 850;
   letter-spacing: .025em;
 }
 
-.trial .trialButton:hover { background: #692009; }
-.trialButton svg { width: 6.1cqw; height: 6.1cqw; flex: none; }
+.trialButton svg { width: 5.5cqw; height: 5.5cqw; }
 
-@media (max-width: 560px) {
+@media (max-width: 899px) {
   .stage {
     /* Reserve room for the header, pricing, credentials and trial in the initial viewport. */
-    height: clamp(66cqw, calc(100svh - var(--hero-reserved-height, 110cqw) - env(safe-area-inset-bottom)), 109.35cqw);
+    height: clamp(66cqw, calc(100svh - var(--hero-reserved-height, 116cqw) - env(safe-area-inset-bottom)), 109.35cqw);
   }
 
   .stage .heroPhoto { height: min(68cqw, 62.2%); }
 }
 
-@media (max-width: 560px) and (min-aspect-ratio: 1/2) {
+@media (max-width: 899px) and (min-aspect-ratio: 1/2) {
   .stage { --hero-photo-y: 48%; }
   .heroPhoto img { transform: scale(1.05); }
 
@@ -296,7 +308,7 @@
 }
 
 @media (max-width: 560px) and (min-aspect-ratio: 9/16) {
-  .hero { --hero-reserved-height: 104cqw; }
+  .hero { --hero-reserved-height: 110cqw; }
   .priceRow { min-height: 10.5cqw; }
   .credentials { min-height: 14.5cqw; }
 }
@@ -329,6 +341,7 @@
   .logo span:last-of-type { font-size: 11px; }
   .header .category, .header .area { font-size: 16px; }
   .header .area { padding: 9px 10px 9px 13px; }
+  .area svg { width: 15px; height: 15px; }
   .stage { height: 100%; min-height: clamp(565px, 49vw, 700px); }
   .stage .heroPhoto { height: 74%; }
   .copy { bottom: 7.8cqw; }

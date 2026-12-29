@@ -46,11 +46,51 @@
 .logoName { font-size: clamp(12px, 3.6vw, 19px); letter-spacing: .2em; padding-inline-start: .2em; }
 .logoDescriptor { font-size: clamp(7px, 1.85vw, 10px); letter-spacing: .12em; margin-top: 3px; }
 
-.booking { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 8px 12px; background: var(--rust); color: #fff; border-radius: 99px; text-align: center; font-weight: 800; font-size: clamp(14px, 4vw, 17px); }
-.booking:hover { background: #7f2e11; }
+.booking {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 8px 14px;
+  background: #a04419;
+  color: #fff;
+  border-radius: 99px;
+  box-shadow: inset 0 -2px #61260b69, 0 3px 9px #77301626;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(14px, 4vw, 17px);
+}
+.booking:hover { background: #823313; }
 .booking:focus-visible { outline: 3px solid #753318; outline-offset: 3px; }
+.bookingLabel { grid-column: 2; line-height: 1.25; }
+.bookingLabel small { display: block; margin-bottom: 2px; font-size: .7rem; font-weight: 700; }
+.booking > svg { grid-column: 3; justify-self: center; }
+.bookingPrompt { width: min(100%, 510px); margin: clamp(18px, 5vw, 30px) auto 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .booking::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 28%, #fff4dd19 50%, transparent 72%);
+    transform: translateX(-110%);
+    animation: booking-shine 8s ease-in-out 3;
+  }
+
+  @keyframes booking-shine {
+    0%, 66% { transform: translateX(-110%); }
+    85%, 100% { transform: translateX(110%); }
+  }
+}
+
 .banner { color: var(--ink); border: 1px solid #e49c4b; background: #fff6db; border-radius: 12px; padding: clamp(10px, 3vw, 17px); }
-.bannerTop { display: grid; grid-template-columns: minmax(0,1fr) minmax(62px, 25%); align-items: center; gap: 7px; margin-bottom: 10px; }
+.bannerTop { display: grid; grid-template-columns: minmax(0,1fr) minmax(62px, 25%); align-items: center; gap: 7px; }
 .banner .bannerPhoto { border-radius: 7px; aspect-ratio: .98; }
 .banner .bannerMessage { font-weight: 730; font-size: clamp(11px, 2.95vw, 15px); line-height: 1.38; }
 .monitorTag { display: inline-block; margin-top: 5px; background: #ffe2a0; border-radius: 3px; padding: 0 5px; font-size: 11px; font-weight: 750; }
@@ -92,17 +132,12 @@
 .cardHeading { background: var(--gradient); text-align: center; padding: 9px 7px; }
 .cardHeading small { display: block; font-size: 12px; }
 .cardBody { padding: 14px; }
-.cardBody .booking, .cardBody .chips, .cardBody .prose { margin-top: 11px; }
+.cardBody .chips, .cardBody .prose { margin-top: 11px; }
 .trialRate { text-align: center; font-weight: 750; }
 .trialFree { color: var(--rust); font-size: clamp(22px,6vw,34px); font-weight: 850; text-align: center; }
 .trialFree span { display: block; font-size: 13px; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .chips li { font-size: clamp(10px,2.8vw,13px); font-weight: 750; border: 1px solid var(--line); border-radius: 4px; padding: 3px 5px; background: var(--paper); }
-.coursePrices { margin: 0 0 12px; }
-.coursePrices div { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; gap: 8px; border-bottom: 1px solid #efdfca; }
-.coursePrices dt { flex: 0 0 auto; font-weight: 750; }
-.coursePrices dd { margin: 0; text-align: right; font-size: clamp(18px,5vw,26px); font-weight: 850; color: var(--rust); }
-.coursePrices small { display: block; font-size: 11px; color: var(--ink); }
 .priceNote { text-align: center; margin-top: 12px; }
 
 .trainer { position: relative; isolation: isolate; margin-top: 35px; padding: 18px var(--inset); background: #f9dfbc; }
@@ -151,7 +186,7 @@
 .footer a { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; margin: 5px; text-decoration: underline; }
 .fixed { position: fixed; z-index: 8; inset: auto 0 0; padding: 7px var(--inset) calc(7px + env(safe-area-inset-bottom)); background: #fff9ed; border-top: 1px solid var(--line); }
 @media (max-width: 767px) {
-  .shell { padding-bottom: calc(63px + env(safe-area-inset-bottom)); }
+  .shell { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .fixed .booking { max-width: calc(var(--measure) - 30px); margin-inline: auto; }
 }
 @media (min-width: 768px) {
@@ -198,9 +233,6 @@
   .caseStudy { max-width: 760px; margin-inline: auto; }
 
   .section > .card:only-child, .access { max-width: 760px; margin-inline: auto; }
-  .pricing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .pricing > h2, .priceNote { grid-column: 1 / -1; margin: 0; }
-  .pricing > .card { margin-top: 0; }
   .cardBody { padding: 22px; }
 
   .trainer { margin-top: clamp(52px, 6vw, 88px); padding-block: 28px; }
