@@ -73,8 +73,8 @@ function BrandLogo({ className = '' }: { className?: string }) {
 }
 
 function Hero({url}: {url: string}) {
-  const { courses: [cost], qualifications, trial, monitor, sections } = yohac;
-  const monitorConditions = <>撮影・アンケート・掲載への<br/>協力が条件</>;
+  const { qualifications, trial, monitor, sections } = yohac;
+  const monitorConditions = '撮影・アンケート・掲載への協力が条件';
   return <section id="yohac-hero" className={h.hero} aria-labelledby="yohac-title">
     <header className={h.header}>
       <BrandLogo className={h.logo}/>
@@ -83,7 +83,7 @@ function Hero({url}: {url: string}) {
     </header>
     <div className={h.visual}>
       <div className={h.stage}>
-        <Photo photo={photos.guidance} priority className={h.heroPhoto} position="center var(--hero-photo-y, 60%)"
+        <Photo photo={photos.guidance} priority className={h.heroPhoto} position="center var(--hero-photo-y, 55.5%)"
           sizes="(min-width: 1440px) 810px, (min-width: 900px) 56vw, (max-width: 560px) 100vw, 560px"/>
         <div className={h.copy}>
           <h1 id="yohac-title">
@@ -96,12 +96,9 @@ function Hero({url}: {url: string}) {
       </div>
     </div>
     <div className={h.details}>
-      <div className={h.priceRow}>
-        <ul className={h.tags} aria-label="対応するお悩み">
-          <li>肩こり・腰痛</li><li>姿勢の悩み</li><li>運動習慣</li>
-        </ul>
-        <p className={h.rate}>1回{cost.minutes}分<strong>{cost.prices[0].toLocaleString('ja-JP')}<span>円</span></strong></p>
-      </div>
+      <ul className={h.tags} aria-label="対応するお悩み">
+        <li>肩こり・腰痛</li><li>姿勢の悩み</li><li>運動習慣</li>
+      </ul>
       <ul className={h.credentials} aria-label="担当者の資格とサービス">
         <li>{qualifications[0]}・{qualifications[1]}<br/>{qualifications[2]}</li>
         <li>身体のケア×<br/>パーソナルトレーニング</li>
@@ -113,15 +110,17 @@ function Hero({url}: {url: string}) {
           <div className={h.trialCopy}>
             {monitor.active && <p className={h.monitor}>モニター協力者限定</p>}
             <p className={h.duration}>初回<strong>{trial.duration}</strong>分体験</p>
-            {monitor.active && <p className={h.regularTrialPrice}>通常価格 {yen(trial.price)}</p>}
-            <p className={monitor.active ? h.free : h.paid}>{monitor.active ? '無料' : yen(trial.price)}</p>
             {monitor.active && (
-              <p className={h.conditions} id="yohac-hero-monitor">
-                {sections.final ? <a href="#monitor">{monitorConditions}（詳細）</a> : monitorConditions}
-              </p>
+              <p className={h.regularTrialPrice}>通常<strong>{yen(trial.price)}</strong></p>
             )}
+            <p className={monitor.active ? h.free : h.paid}>{monitor.active ? '無料' : yen(trial.price)}</p>
           </div>
         </div>
+        {monitor.active && (
+          <p className={h.conditions} id="yohac-hero-monitor">
+            {sections.final ? <a href="#monitor">{monitorConditions}（詳細）</a> : monitorConditions}
+          </p>
+        )}
         <Booking url={url} location="hero" className={h.trialButton}
           describedBy={monitor.active ? 'yohac-hero-monitor' : undefined}/>
       </aside>
