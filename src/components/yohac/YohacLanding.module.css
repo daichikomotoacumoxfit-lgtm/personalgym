@@ -46,6 +46,15 @@
 .logoName { font-size: clamp(12px, 3.6vw, 19px); letter-spacing: .2em; padding-inline-start: .2em; }
 .logoDescriptor { font-size: clamp(7px, 1.85vw, 10px); letter-spacing: .12em; margin-top: 3px; }
 
+.bookingGroup { display: grid; gap: 4px; }
+.bookingGroup .bookingCaption {
+  color: #4c2818;
+  font-size: clamp(14px, 3.6vw, 16px);
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+}
+
 .booking {
   position: relative;
   isolation: isolate;
@@ -54,39 +63,53 @@
   grid-template-columns: 20px minmax(0, 1fr) 20px;
   align-items: center;
   gap: 8px;
-  min-height: 50px;
+  min-height: 60px;
   padding: 8px 14px;
   background: #00875A;
   color: #FFFFFF;
   border-radius: 99px;
-  box-shadow: inset 0 -2px rgba(0, 107, 71, .25), 0 3px 9px rgba(0, 107, 71, .25);
+  box-shadow: 0 4px 0 #006B47, 0 7px 12px rgba(0, 107, 71, .25);
   text-align: center;
   font-weight: 800;
   font-size: clamp(14px, 4vw, 17px);
 }
 .booking:hover { background: #006B47; }
 .booking:focus-visible { outline: 3px solid #006B47; outline-offset: 3px; }
+.booking:active { translate: 0 3px; box-shadow: 0 1px 0 #006B47, 0 3px 6px rgba(0, 107, 71, .25); }
 .bookingLabel { grid-column: 2; line-height: 1.25; }
 .bookingLabel small { display: block; margin-bottom: 2px; font-size: .7rem; font-weight: 700; }
 .booking > svg { grid-column: 3; justify-self: center; }
 .bookingPrompt { width: min(100%, 510px); margin: clamp(18px, 5vw, 30px) auto 0; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .booking { animation: booking-pulse 4s 1.07s ease-in-out infinite; }
+  .booking > svg { animation: booking-arrow 1.8s 1.37s ease-in-out infinite; }
+
   .booking::after {
     content: "";
     position: absolute;
     z-index: -1;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(110deg, transparent 28%, #ffffff19 50%, transparent 72%);
-    mask-image: linear-gradient(#000, transparent 12%, transparent 88%, #000);
+    background: linear-gradient(113deg, transparent 31%, #ffffff50 48%, transparent 65%);
+    mask-image: linear-gradient(#000, transparent 20%, transparent 80%, #000);
     transform: translateX(-110%);
-    animation: booking-shine 4s ease-in-out infinite;
+    animation: booking-shine 3s .55s ease-in-out infinite;
   }
 
   @keyframes booking-shine {
-    0%, 66% { transform: translateX(-110%); }
-    85%, 100% { transform: translateX(110%); }
+    from { transform: translateX(-110%); }
+    26.667%, to { transform: translateX(110%); }
+  }
+
+  @keyframes booking-pulse {
+    0%, 17%, 100% { scale: 1; }
+    8.5% { scale: 1.035; }
+  }
+
+  @keyframes booking-arrow {
+    0%, 16.11%, 100% { transform: translateX(0); }
+    8.055% { transform: translateX(5px); }
   }
 }
 
@@ -176,7 +199,7 @@
 .areas div { background: var(--pale); border-radius: 6px; padding: 5px; }
 .areas dt { font-size: 12px; font-weight: 750; }
 .areas dd { display: flex; align-items: center; justify-content: center; gap: 3px; margin: 0; font-size: 20px; font-weight: 850; color: var(--rust); }
-.access .chips, .access .chips + p, .access .booking { margin-top: 10px; }
+.access .chips, .access .chips + p, .access .bookingGroup { margin-top: 10px; }
 .flow { margin-top: 13px; }
 .flow li { display: grid; grid-template-columns: 49px minmax(0,1fr); align-items: start; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .flow li > span { background: var(--pale); border-radius: 3px; text-align: center; color: var(--rust); font-size: 10px; font-weight: 800; }
@@ -198,14 +221,14 @@
 .conditions h4 { margin: 0 0 4px; }
 .conditions ul { list-style: disc; padding-left: 1.3em; font-size: 14px; }
 .conditions p { margin-top: 5px; }
-.final .booking { margin-top: 10px; }
+.final .bookingGroup { margin-top: 10px; }
 .footer { text-align: center; padding: 20px var(--inset) 26px; border-top: 1px solid var(--line); }
 .footer .brandLogo { display: inline-grid; margin-bottom: 8px; }
 .footer a { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; margin: 5px; text-decoration: underline; }
 .fixed { position: fixed; z-index: 8; inset: auto 0 0; padding: 7px var(--inset) calc(7px + env(safe-area-inset-bottom)); background: #fff9ed; border-top: 1px solid var(--line); }
 @media (max-width: 767px) {
-  .shell { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
-  .fixed .booking { max-width: calc(var(--measure) - 30px); margin-inline: auto; }
+  .shell { padding-bottom: calc(106px + env(safe-area-inset-bottom)); }
+  .fixed .bookingGroup { max-width: calc(var(--measure) - 30px); margin-inline: auto; }
 }
 @media (min-width: 768px) {
   .main { box-shadow: 0 0 35px #562b151c; }

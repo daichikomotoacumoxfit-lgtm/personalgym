@@ -276,9 +276,10 @@
 
 .conditions a { text-decoration: underline; text-underline-offset: .2em; }
 
-.trial .trialButton {
-  margin: 2.8cqw 3cqw 0;
-  min-height: max(48px, 13.3cqw);
+.trial .trialButton { margin: 2.8cqw 3cqw 0; }
+
+.trialButton > a {
+  min-height: max(60px, 13.3cqw);
   grid-template-columns: 5.5cqw minmax(0, 1fr) 5.5cqw;
   gap: 1.7cqw;
   padding: 1.1cqw 2cqw;
@@ -293,14 +294,14 @@
 @media (max-width: 899px) {
   .stage {
     /* Keep the hero offer visible in the initial viewport where possible. */
-    height: clamp(66cqw, calc(100svh - var(--hero-reserved-height, 123cqw) - env(safe-area-inset-bottom)), 93.5cqw);
+    height: clamp(var(--hero-stage-min, 66cqw), calc(100svh - var(--hero-reserved-height, 123cqw) - 34px - env(safe-area-inset-bottom)), 93.5cqw);
   }
 
   .stage .heroPhoto { height: min(68cqw, 62.2%); }
 }
 
 @media (max-width: 899px) and (min-aspect-ratio: 1/2) {
-  .stage { --hero-photo-y: 48%; }
+  .stage { --hero-photo-y: 48%; --hero-stage-min: 58cqw; }
   .heroPhoto img { transform: scale(1.05); }
 
   .copy { bottom: 4.1cqw; isolation: isolate; }

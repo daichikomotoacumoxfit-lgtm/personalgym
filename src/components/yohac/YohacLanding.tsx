@@ -31,14 +31,17 @@ function Photo({ photo, priority = false, className = '', sizes = '(max-width: 5
 function Booking({ url, location, className = '', showCondition = false, describedBy }: {
   url: string; location: string; className?: string; showCondition?: boolean; describedBy?: string;
 }) {
-  return <a className={`${s.booking} ${className}`} href={url} target="_blank" rel="noopener noreferrer"
-    data-booking data-location={location} aria-describedby={describedBy}>
-    <span className={s.bookingLabel}>
-      {showCondition && yohac.monitor.active && <small>モニター協力者限定</small>}
-      {yohac.monitor.active ? '無料体験を予約する' : '初回体験を予約する'}
-    </span>
-    <ArrowRight size={20} aria-hidden="true"/>
-  </a>;
+  return <div className={`${s.bookingGroup} ${className}`}>
+    {yohac.monitor.active && <p className={s.bookingCaption}>＼ まずは{yohac.trial.duration}分、無料で体験！ ／</p>}
+    <a className={s.booking} href={url} target="_blank" rel="noopener noreferrer"
+      data-booking data-location={location} aria-describedby={describedBy}>
+      <span className={s.bookingLabel}>
+        {showCondition && yohac.monitor.active && <small>モニター協力者限定</small>}
+        {yohac.monitor.active ? '無料体験を予約する' : '初回体験を予約する'}
+      </span>
+      <ArrowRight size={20} aria-hidden="true"/>
+    </a>
+  </div>;
 }
 
 function BookingPrompt({ url, location }: { url: string; location: string }) {
